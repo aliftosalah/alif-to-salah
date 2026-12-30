@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Alif to Salah</title>
+<meta name="claude:search" content="Alif to Salah: Islamic learning for every age. A phone app for children and adults learning to read the Qur’an in six levels, from single letters with a fatha to full verses with tajweed. Tap a card to hear it, read cards and check yourself against the recording, record your own voice, and take listening quizzes to earn stars. Each reader has a separate profile, in a child or adult style. For children, each lesson opens when the one before it is finished. Also teaches wudu and Salah step by step: the actions with pictures, the Arabic with sound and meaning, all five daily prayers, Witr with Dua Qunoot, 28 everyday duas, Ayatul Kursi, the three Quls, durood sharif, and a bedtime protection routine. Six bold colour bands, large Uthmani-style lettering. Similar to an Iqra or qaida primer.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#155a63"><meta name="apple-mobile-web-app-title" content="Alif to Salah"><meta name="robots" content="noindex">
+<link rel="stylesheet" href="quran-font.css">
+<style>@font-face{font-family:"Readex Pro";src:url(readex.woff2) format("woff2");font-weight:160 700}</style>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14171c);--ink:light-dark(#1b1d22,#f3f1ec);--soft:light-dark(#5c6068,#a9adb5);--line:light-dark(#dfe0e3,#343941);--card:light-dark(#fff,#1e2229);--c:#c4412b;--on:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Readex Pro',system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.ar{font-family:'Amiri Quran','Amiri','Traditional Arabic',serif;direction:rtl;font-weight:400}
+.wrap{max-width:760px;margin:0 auto;padding-inline:max(18px,env(safe-area-inset-left)) max(18px,env(safe-area-inset-right))}
+h1,h2,p{margin:0}h1{font-weight:600;font-size:clamp(32px,8.5vw,44px);line-height:1.08}h2{font-weight:600;font-size:22px;line-height:1.2}
+.b1{--c:#e02440;--on:#fff;--ct:#e02440}.b2{--c:#ffb81c;--on:#3a2400;--ct:#9a5800}.b3{--c:#5fd36a;--on:#0c3315;--ct:#1c7a2c}.b4{--c:#1470e6;--on:#fff;--ct:#1470e6}.b5{--c:#8a3ffc;--on:#fff;--ct:#8a3ffc}.b6{--c:#ff7dbb;--on:#4a0a2b;--ct:#b8256e}.b7{--c:#4a4cf0;--on:#fff;--ct:#4a4cf0}.b8{--c:#d81b7a;--on:#fff;--ct:#d81b7a}.b9{--c:#22cdc4;--on:#053537;--ct:#087a76}.b10{--c:#ff8f1f;--on:#3a1700;--ct:#a84a00}
+.b1,.b2,.b3,.b4,.b5,.b6{--tint:color-mix(in srgb,var(--c) 14%,var(--bg))}
+.btn{min-height:52px;padding:10px 20px;border-radius:14px;font-weight:600;background:var(--c);color:var(--on)}
+.btn.line{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><style>
+/* ---------- child style: Aminah and Ali, the path, games ---------- */
+.pal{display:block;height:150px;width:150px;margin-inline:-44px;object-fit:contain;flex:none}
+#guide{display:flex;align-items:flex-end;gap:16px}#guide button{flex:none;width:62px;display:grid;justify-items:center;font-size:14px;font-weight:500;color:var(--soft)}
+.say2{position:relative;background:light-dark(#fff,#25324a);border-radius:20px;padding:16px 18px;flex:1;margin-bottom:34px}.say2::before{content:'';position:absolute;inset-inline-start:-9px;bottom:26px;width:20px;height:20px;background:inherit;transform:rotate(45deg);border-radius:4px}
+#home .say2 h1{font-size:26px}#home .say2 p{color:var(--ink);margin-top:4px}
+.trail{overflow:clip;list-style:none;margin:0;padding:0;position:relative}
+.trail>svg.road{position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(100%,760px);z-index:1;pointer-events:none;fill:none;stroke-linecap:round}
+.road path{vector-effect:non-scaling-stroke;stroke:#fff}.road .todo{stroke-width:9;stroke-dasharray:1 18}.road .did{stroke-width:11}.road .sh{stroke:#0004}.road .todo.sh{stroke-width:14}.road .did.sh{stroke-width:18}
+.trail li{background:var(--c);color:var(--on)}
+.stp{position:relative;z-index:2;display:flex;align-items:center;width:100%;max-width:760px;height:var(--h);margin:auto;text-align:start;padding-inline:calc(18% + 60px) 18px}
+.stp.r{padding-inline:18px calc(18% + 60px);text-align:end}
+.stp .disc{position:absolute;left:18%;top:50%;width:var(--d);height:var(--d);transform:translate(-50%,-50%);border-radius:50%;background:#fff;color:var(--ct);display:grid;place-items:center;font-weight:600;font-size:26px}
+.stp.r .disc{left:82%}.stp .disc .ar{font-size:36px;line-height:1;display:block;height:2.1em;padding-top:.36em}
+.stp .txt{flex:1;font-size:15px;line-height:1.35}.stp b{display:block;font-size:19px;font-weight:600;line-height:1.2;margin-bottom:3px}
+.stp .stars{margin-top:4px}.stp.r .stars{justify-content:flex-end}.stp .star{stroke:currentColor;opacity:.75}.stp .star.got{fill:var(--st,#ffd23f);stroke:#0007;opacity:1}.b2 .stp .star.got{--st:#fff}
+.stp.shut .disc{background:color-mix(in srgb,var(--c) 70%,#000);color:#fff}.stp.shut .disc{color:#fff}.stp.now .disc{box-shadow:0 0 0 7px #ffd23f,0 0 0 10px #0004}
+.stp .ok2{position:absolute;right:-4px;top:-4px;width:32px;height:32px;border-radius:50%;background:#1b1d22;color:#ffd23f;display:grid;place-items:center}.ok2 svg{width:19px;height:19px}
+.stp .pal{height:128px;width:128px;margin-inline:-36px -40px;align-self:flex-end;margin-bottom:6px}.stp.r .pal{order:-1;margin-inline:-40px -36px}
+.stp:focus-visible{outline:3px solid currentColor;outline-offset:-6px}
+#mosque{background:#2b2580;color:#fff;text-align:center;position:relative;padding-bottom:26px}#mosque svg{display:block;width:100%;max-width:760px;height:270px;margin:auto}#mosque p{font-weight:500;padding-inline:18px}#mosque .pal{position:absolute;left:50%;margin-left:44px;top:138px}
+#ls.trail{max-width:none;padding:0}#ls.trail .pal{height:106px;width:106px;margin-block:0 8px;margin-inline:-30px -32px}#ls.trail .r .pal{margin-inline:-32px -30px}#ls.trail li{border:0}#ls.trail .stp{border:0;display:flex;grid-template-columns:none;padding-block:0;min-height:0}#ls.trail .stp b{font-weight:600;line-height:1.2}#book.kidp{min-height:100%;background:var(--c)}
+#ls.trail .stp.r{text-align:end}#ls.trail .shut b{font-weight:600}#ls.trail .shut{color:inherit}
+.b9{--tint:color-mix(in srgb,var(--c) 14%,var(--bg))}
+.cheer{position:relative;display:grid;place-items:center;height:190px}.cheer .pal{height:180px;width:180px}
+.cheer.up .pal{animation:hop .62s cubic-bezier(.3,0,.5,1) 3}@keyframes hop{0%,100%{transform:none}12%{transform:scale(1.05,.93)}50%{transform:translateY(-26px) scale(.98,1.04)}88%{transform:scale(1.04,.95)}}
+.cheer i{position:absolute;left:50%;top:46%;width:22px;height:22px;margin:-11px;opacity:0;animation:burst 1.5s cubic-bezier(.1,.7,.3,1) both;animation-delay:var(--w)}.cheer i svg{width:100%;height:100%;fill:var(--k);stroke:none;display:block}
+@keyframes burst{0%{opacity:0;transform:scale(.2)}15%{opacity:1}70%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1)}}
+.slots,.cards{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:8px}
+.slots{margin-top:12px}.slots div{aspect-ratio:1;border-radius:14px;border:2px dashed light-dark(var(--ct),var(--c));display:grid;place-items:center;font-weight:600;font-size:22px;color:light-dark(var(--ct),var(--c));position:relative;overflow:hidden}.slots div.next{border-style:solid;background:var(--tint)}.slots .full{border:0;background:var(--tint)}.slots .full b{position:absolute;left:6px;top:4px;font-size:14px;line-height:1.2}
+.slots .fig,.cards .fig{width:100%;height:auto;aspect-ratio:1}
+.cards{margin-top:18px;align-items:start}.cards button{border-radius:16px;box-shadow:inset 0 0 0 2px var(--line);background:var(--card);padding:4px 4px 8px;font-size:14px;font-weight:500;line-height:1.2;text-align:center;display:flex;flex-direction:column;align-items:center}.cards button span{flex:1;display:grid;place-items:center}
+.cards .gone{visibility:hidden}.cards .no{animation:shake .4s;box-shadow:inset 0 0 0 3px #b3372a}@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
+#hint{min-height:52px;margin-top:14px;font-weight:500;display:flex;align-items:center}
+#pal2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}#pal2 button{border-radius:18px;box-shadow:inset 0 0 0 2px var(--line);padding:8px 8px 12px;display:grid;justify-items:center;font-weight:600}#pal2 [aria-pressed=true]{box-shadow:inset 0 0 0 4px var(--ink)}
+#home.sky{background:light-dark(#d6efff,#122036);min-height:100%}
+.lvl{position:fixed;inset:0;z-index:8;overflow:auto;background:var(--c);color:var(--on);display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:14px;text-align:center;padding:max(28px,env(safe-area-inset-top)) 22px max(28px,env(safe-area-inset-bottom))}
+.lvl h2{font-size:34px}.lvl p{font-size:18px;max-width:32ch}.lvl .btn{background:light-dark(#1b1d22,#1b1d22);color:#fff;width:100%;max-width:420px;min-height:60px;font-size:18px}.lvl .btn.line{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.lvl .cheer{height:230px;width:100%}.lvl .cheer .pal{height:220px;width:220px;margin-inline:-60px}.lvl .cheer i{width:28px;height:28px}
+.six{display:flex;gap:8px;justify-content:center}.six span{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:600;background:color-mix(in srgb,currentColor 18%,transparent)}.six .f{background:#fff;color:#1b1d22}.six .f svg{width:22px;height:22px}.six .z{animation:pop .7s .5s cubic-bezier(.3,1.7,.5,1) both;box-shadow:0 0 0 5px #ffd23f}
+.lvl svg.msq{width:min(100%,390px);height:220px;border-radius:24px;background:#2b2580;flex:none}
+.b10{--tint:color-mix(in srgb,var(--c) 14%,var(--bg))}.duo{display:grid;grid-template-columns:1fr 1fr}.duo button{background:var(--c);color:var(--on);min-height:104px;padding:14px 18px;text-align:start}.duo b{display:block;font-size:21px;font-weight:600}.duo span{font-size:15px}
+.coin{width:24px;height:24px;flex:none}#tot{min-height:44px;gap:6px}#tot .coin{margin-inline-start:8px}
+#pill{position:fixed;top:max(14px,env(safe-area-inset-top));left:50%;z-index:20;background:#1b1d22;color:#ffd23f;font-weight:600;font-size:20px;border-radius:30px;padding:8px 18px 8px 10px;display:flex;align-items:center;gap:8px;opacity:0;pointer-events:none;transform:translate(-50%,-80px)}#pill .coin{width:30px;height:30px}#pill.go{animation:pl 2.6s both}@keyframes pl{0%{opacity:0;transform:translate(-50%,-80px)}12%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-80px)}}
+@media (prefers-reduced-motion:reduce){#pill.go{opacity:1;transform:translate(-50%,0)}}
+.bal{display:flex;align-items:center;gap:10px}.bal .coin{width:52px;height:52px}.bal b{font-size:44px;line-height:1;font-weight:600}.bal span{font-size:18px}#rm{margin-top:6px}
+.wkn{display:flex;justify-content:space-between;align-items:center;text-align:center}.wkn button{width:48px;height:48px;display:grid;place-items:center}.wkn button:disabled{opacity:.25}
+.chart{width:100%;border-collapse:collapse;table-layout:fixed}.chart td,.chart th{padding:0;height:46px;text-align:center;border-bottom:1px solid var(--line);font-weight:500;font-size:14px}.chart td:first-child,.chart th[scope=row]{width:92px;text-align:start;line-height:1.2}.chart abbr{text-decoration:none}.chart .td{background:var(--tint)}.chart .star{display:block;margin:auto;width:26px;height:26px;opacity:.3}.chart .star.got{opacity:1}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.garden{position:relative;border-radius:24px;overflow:hidden;margin-top:8px}.gbg{display:block;width:100%;height:auto}.gi{position:absolute;transform:translate(-50%,-100%);padding:0;background:none}.gi img{display:block;width:100%;height:100%;pointer-events:none}.garden.mv{touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 0 0 4px var(--c)}.mv .gi{cursor:grab;touch-action:none;-webkit-touch-callout:none}.mv .gi.up{filter:drop-shadow(0 8px 6px #0006);cursor:grabbing}.gbt{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.gbt .btn{flex:1 1 150px}.garden .pal{position:absolute;pointer-events:none;z-index:192;left:37%;bottom:4%;height:44%;width:auto;aspect-ratio:1;margin:0;transform:translateX(-50%)}
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px;margin-top:8px}.shop button{border-radius:18px;background:var(--card);box-shadow:inset 0 0 0 2px var(--line);padding:10px 6px;display:grid;justify-items:center;gap:4px;font-size:14px;line-height:1.2;align-content:start}.shop button>img{width:76px;height:76px;object-fit:contain}.shop b{font-weight:600}.shop span{display:flex;align-items:center;gap:5px;font-weight:600;font-size:15px}.shop .few>img{opacity:.55}.shop .off>img{opacity:.4}.shop .own span{color:light-dark(#1c7a2c,#5fd36a);font-size:12.500px}.shop .own .ic{width:16px;height:16px}
+.how{margin:6px 0 0;padding-inline-start:22px}.how li{padding:3px 0}.lvl svg.msq{height:170px}
+.today{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:12px}.today button{display:grid;justify-items:center;gap:8px;padding:12px 0 10px;border-radius:16px;box-shadow:inset 0 0 0 2px var(--line);font-size:14px;font-weight:600}.today [aria-pressed=true]{background:var(--tint);box-shadow:inset 0 0 0 3px var(--c)}
+.ck{width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 2px light-dark(#8b9099,#7d8490);display:grid;place-items:center}[aria-pressed=true]>.ck{background:var(--c);color:var(--on);box-shadow:none}.ck svg{width:18px;height:18px}.today .ck{width:38px;height:38px}.today .ck svg{width:24px;height:24px}#pm{min-height:26px;margin-top:10px;font-weight:600}
+.pray td button{width:100%;height:46px;display:grid;place-items:center}.pray td:first-child,.pray th[scope=row]{width:74px}
+@media (max-width:350px){.today{gap:4px}.today button{font-size:12px}}
+.focus{background:var(--c);color:var(--on);border-radius:20px;padding:16px 18px;display:grid;gap:6px;margin-bottom:22px}.focus b{font-size:20px;font-weight:600;line-height:1.25}.focus>i{display:block;height:10px;border-radius:5px;background:#ffffff40;margin-top:6px;overflow:hidden}.focus i i{display:block;height:100%;background:#ffd23f;border-radius:5px}.focus .btn{background:#ffd23f;color:#1b1d22;margin-top:8px}
+.pk button:disabled{opacity:.45}.pk .ck{font-size:24px;font-weight:600;color:light-dark(var(--ct),#c9ccff)}#mp .cheer+h2{margin-top:8px}
+
+.tdh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:16px}.tdh h2{margin:0;font-size:21px;font-weight:600}.tdh span{font-weight:500;font-size:15px}
+#home #go{margin-top:8px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;border-radius:18px 18px 4px 4px;min-height:64px}
+#tdl{display:grid;gap:3px;margin-top:3px}#tdl button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;text-align:start;min-height:64px;padding:10px 18px;background:var(--card);color:var(--ink);border-radius:4px}#tdl button:last-child{border-radius:4px 4px 18px 18px}#tdl b{display:block;font-weight:600;font-size:17px;line-height:1.25}#tdl small{font-size:14px;color:var(--soft)}
+.tck{width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 2.500px currentColor;display:grid;place-items:center;flex:none}#tdl .tck{color:var(--ct)}.tck.f{background:#5fd36a;color:#0c3315!important;box-shadow:none}.tck svg{width:17px;height:17px}
+#home:not(.sky) #tdl button{box-shadow:inset 0 0 0 2px var(--line)}
+
+.b11{--c:#0b7a5f;--on:#fff;--ct:#0b7a5f;--tint:color-mix(in srgb,var(--c) 14%,var(--bg))}
+#rmt{display:block;width:100%;background:var(--c) url(pic/item-moon.webp) right 20px center/auto 62px no-repeat;color:var(--on);text-align:start;padding:16px 100px 16px 18px;min-height:88px}#rmt[hidden]{display:none}#rmt b{display:block;font-size:21px;font-weight:600}#rmt span{font-size:15px}
+.rcal{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;margin-top:12px;max-width:460px}.rcal button{aspect-ratio:1;border-radius:50%;font-weight:600;font-size:18px;display:grid;place-items:center;box-shadow:inset 0 0 0 2px var(--c)}.rcal button:disabled{color:var(--soft);box-shadow:inset 0 0 0 2px var(--line);opacity:1}.rcal .f{background:var(--c);color:var(--on)}.rcal .td{box-shadow:inset 0 0 0 2px var(--c),0 0 0 4px #ffd23f}.rcal svg{width:24px;height:24px}
+.rgift{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px;margin-top:10px}.rgift div{border-radius:18px;background:var(--card);box-shadow:inset 0 0 0 2px var(--line);padding:10px 6px;display:grid;justify-items:center;gap:4px;text-align:center;font-size:14px;line-height:1.2;align-content:start}.rgift img{width:76px;height:70px;object-fit:contain}.rgift .no img{opacity:.38}.rgift b{font-weight:600}.rgift span{display:flex;gap:4px;align-items:center;font-size:14px;color:var(--soft)}.rgift svg{width:16px;height:16px}
+.rbig img{height:150px;max-width:260px;object-fit:contain;display:block;margin:6px auto}.rp{font-size:19px;line-height:1.5;margin:0 0 16px}.rall li{padding:9px 0}.rset{display:grid;gap:10px;margin-top:8px}.rset button{min-height:54px;border-radius:14px;text-align:start;padding:0 16px;font-weight:500;box-shadow:inset 0 0 0 2px var(--line)}.rset [aria-pressed=true]{box-shadow:inset 0 0 0 4px var(--c);font-weight:600}.reid{text-align:center;display:grid;justify-items:center;gap:8px}
+.rpv{background:#ffd23f;color:#1b1d22;border-radius:12px;padding:10px 14px;font-weight:500;margin-bottom:14px!important}
+</style></head><body>
+
+<style>
+#shade{position:fixed;inset:0;background:#000a;display:grid;place-items:end center;z-index:9}
+#sheet{background:var(--bg);color:var(--ink);width:100%;max-width:560px;border-radius:24px 24px 0 0;padding:24px max(20px,env(safe-area-inset-left)) max(24px,env(safe-area-inset-bottom));display:grid;gap:12px;max-height:90vh;overflow:auto}
+#sheet .btn{background:var(--ink);color:var(--bg)}#sheet .btn.line{background:none;color:var(--ink)}
+#ans{width:100%;min-height:54px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 22px 'Readex Pro',system-ui,sans-serif;padding:8px 14px;margin-top:6px}
+.padlock{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.band.shut .wrap{opacity:.82}#ls .shut{color:var(--soft)}#ls .shut b{font-weight:400}
+</style>
+<div id="shade" hidden><div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sht"></div></div>
+<main id="who" class="wrap" hidden>
+<style>
+#who{padding-block:max(40px,env(safe-area-inset-top)) 40px}
+#nm{margin:0 0 26px!important}#nm b{display:block;color:var(--ink);font-size:20px;font-weight:600}#who>p{color:var(--soft);margin-top:8px}
+.kids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.kid{border-radius:24px;min-height:168px;color:var(--on);background:var(--c);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-weight:600;font-size:20px;padding:12px;overflow-wrap:anywhere;line-height:1.2}
+.kid small{font-weight:400;font-size:15px}.kid .pic{width:72px;height:72px}
+.kid.add{background:none;color:var(--ink);box-shadow:inset 0 0 0 3px var(--line)}.kid.del{box-shadow:inset 0 0 0 5px #b3372a}
+.pic{fill:currentColor;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
+#form{margin-top:24px;display:grid;gap:14px}#form label{font-weight:600}
+#nick{width:100%;min-height:54px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:500 18px 'Readex Pro',system-ui,sans-serif;padding:8px 14px;margin-top:6px}
+#pics{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+#pics button{aspect-ratio:1;border-radius:16px;background:var(--c);color:var(--on);display:grid;place-items:center}#pics .pic{width:62%}
+#pics [aria-pressed=true]{outline:4px solid var(--ink);outline-offset:2px}
+#age{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}#age button{min-height:52px;border-radius:14px;font-weight:500;box-shadow:inset 0 0 0 2px var(--line)}#age [aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:none}
+#style,#lk{display:block;text-align:start;min-height:44px;margin-top:12px;text-decoration:underline;color:var(--soft)}
+#mng{min-height:44px;margin-top:18px;color:var(--soft);text-decoration:underline}
+#ask{margin-top:16px;padding:16px;border-radius:16px;box-shadow:inset 0 0 0 2px #b3372a;display:grid;gap:10px}
+</style>
+<p id="nm"><b>Alif to Salah</b>Islamic learning for every age</p><h1>Who’s reading?</h1><p id="wp"></p><div class="kids" id="kids"></div>
+<div id="ask" role="alert" hidden></div>
+<form id="form" hidden><label>First name or nickname<input id="nick" maxlength="16" autocomplete="off"></label><div role="group" aria-label="Who is this for?"><b>Who is this for?</b><div id="age"><button type="button" data-a="0">Child</button><button type="button" data-a="1">Adult</button></div></div><div id="pg"><b>Who will be your guide?</b><div id="pal2f"></div></div><div><b>Pick a picture</b><div id="pics" style="margin-top:8px"></div></div><button class="btn" style="background:var(--ink);color:var(--bg)">Start reading</button></form>
+<button id="mng">Remove a reader</button>
+</main>
+
+<main id="home">
+<style>
+#home header{padding-block:max(26px,env(safe-area-inset-top)) 20px}
+#home header p{color:var(--soft);margin-top:8px;max-width:44ch}
+.me{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+#sw{display:flex;align-items:center;gap:10px;min-height:48px;font-weight:500}#sw span{width:48px;height:48px;border-radius:50%;background:var(--c);color:var(--on);display:grid;place-items:center}#sw .pic{width:28px}
+.tot{display:flex;align-items:center;gap:6px;font-weight:600;font-size:22px}
+.star{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;opacity:.45;flex:none}.star.got{fill:#f5b81c;stroke:#a87400;opacity:1}
+.stars{display:flex;gap:2px}
+#go{margin-top:16px;width:100%;text-align:start;display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--ink);color:var(--bg)}
+#go small{font-weight:400;display:block;font-size:14px;opacity:.85}
+.band{display:block;width:100%;background:var(--c);color:var(--on);text-align:start}
+.band .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;min-height:118px;overflow:hidden}
+.band b{display:block;font-size:21px;font-weight:600;line-height:1.2}
+.band span{font-size:15px}
+.band .ar{font-size:50px;line-height:2.2;padding-inline:6px}
+.band i{display:block;height:6px;border-radius:3px;background:color-mix(in srgb,currentColor 28%,transparent);margin-top:10px;max-width:220px;overflow:hidden}
+.band i i{margin:0;background:currentColor;max-width:none}
+#about{padding-block:24px 40px;color:var(--soft);font-size:15px}
+#about summary{color:var(--ink);font-weight:600;min-height:44px;display:flex;align-items:center;cursor:pointer}
+#about p{margin-bottom:12px;max-width:62ch}#about a{color:inherit}
+</style>
+<header class="wrap"><div class="me"><button id="sw" aria-label="Change reader"></button><button id="tot" class="tot"></button></div><div id="guide"></div><div id="plain"><h1 id="hi"></h1><p id="hp"></p></div>
+<div class="tdh"><h2>Today’s learning</h2><span id="tdc" role="status"></span></div><button id="go" class="btn"></button><div id="tdl"></div></header>
+<div id="two"><button class="b7" data-m="s"><b>Salah</b><span id="ts"></span></button><button class="b8" data-m="d"><b>Duas</b><span id="td"></span></button></div>
+<button id="rmt" class="b11" hidden><b>Ramadan</b><span id="rms"></span></button>
+<div class="duo" id="duo"><button id="gm" class="b9"><b>Games</b><span>Put it in order</span></button><button id="rw" class="b10"><b>My rewards</b><span id="rwt"></span></button></div>
+<div id="bands"></div>
+<div class="wrap"><button id="style"></button><button id="lk"></button></div>
+<details id="about" class="wrap"><summary>About the sounds</summary>
+<p>No sound? Turn off your phone’s silent switch and turn up the volume.</p>
+<p>Single letters are human recordings from the Marked Hijaiyah Letters’ Pronunciation Dataset (Adiwijaya, Wisesty and Mubarok, Telkom University, CC0). Letter-by-letter drills play those recordings one after another.</p>
+<p>Words, verses and opening letters are recited by Aaqib Azeez (murattal, Hafs ‘an ‘Asim). He released his recordings on Wikimedia Commons under CC0, which means they are free to use. Words are cut from the verse, so they sound as they do in recitation, not as if spoken alone.</p>
+<p>The words of the prayer and the duas: Recitation by Muhammad Jumah for <a href="https://opendua.hdfund.org">OpenDua</a>. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Some were cut into shorter lines. Al-Fatihah, the short surahs and two duas from the Qur’an are recited by Aaqib Azeez.</p>
+<p>The prayer steps and the English meanings were written for this app and have not been checked by a scholar. Families and schools differ on some details, so check them with your own teacher or imam.</p>
+<p>For children, a lesson opens once every card in the one before has been read and its quiz scored 70% or more. Lessons already started stay open. Grown-ups can open lessons early.</p>
+<p>The levels follow the same order as six-book Qur’an primers. The drills and explanations here are original. The app does not mark your pronunciation, so ask a teacher to listen regularly, and sit with younger children when you can.</p>
+<p>Readers and stars are saved only on this device. Recordings are not saved.</p>
+</details>
+</main>
+
+<main id="book" hidden>
+<style>
+.top{background:var(--c);color:var(--on)}
+.top .wrap{padding-block:max(8px,env(safe-area-inset-top)) 20px}
+.back{min-height:44px;display:inline-flex;align-items:center;gap:8px;font-weight:500}
+.back svg,.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.top p{margin-top:6px}
+#ls{list-style:none;margin:0;padding-block:6px 40px}
+#ls button{width:100%;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:start;min-height:76px;border-bottom:1px solid var(--line);padding-block:10px}
+#ls .tick{background:var(--c);color:var(--on);border-radius:50%;width:30px;height:30px;display:grid;place-items:center}#ls .tick svg{width:18px;height:18px}
+#ls .n{font-weight:600;font-size:20px;color:var(--soft)}
+#ls b{font-weight:500;display:block;line-height:1.3}#ls small{font-size:14px;color:var(--soft)}
+</style>
+<div class="top"><div class="wrap"><button class="back" id="toHome"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Home</button><h1 id="bt"></h1><p id="bs"></p></div></div>
+<ol id="ls" class="wrap"></ol>
+</main>
+
+<main id="lesson" hidden>
+<style>
+#lesson{min-height:100%;display:flex;flex-direction:column}
+#lesson .top .wrap{padding-bottom:0}
+#lesson h2{font-size:24px;padding-block:2px 12px}
+#tabs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px}
+#tabs button{min-height:46px;border-radius:12px 12px 0 0;font-weight:500}
+#tabs [aria-selected=true]{background:var(--bg);color:var(--ink);font-weight:600}
+#pane{flex:1;width:100%;display:flex;flex-direction:column;padding-block:18px max(24px,env(safe-area-inset-bottom))}
+.tip{margin-bottom:14px;max-width:60ch}details.tip summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}
+.stars.xl{justify-content:center;gap:8px}.stars.xl .star{width:56px;height:56px}.stars.xl .new{animation:pop .7s cubic-bezier(.3,1.7,.5,1) both}.stars.xl .new:nth-child(2){animation-delay:.2s}.stars.xl .new:nth-child(3){animation-delay:.4s}
+@keyframes pop{from{transform:scale(0) rotate(-90deg)}to{transform:none}}
+.dots{display:flex;gap:6px;flex:1}.dots i{height:12px;flex:1;border-radius:6px;background:var(--line)}.dots i.f{background:var(--c)}
+.bar{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}.bar .btn{flex:1 1 130px;min-height:46px;padding:8px 12px}
+.grid{display:grid;direction:rtl;gap:10px;grid-template-columns:repeat(auto-fill,minmax(var(--w,150px),1fr))}
+.tile{background:var(--card);border-radius:16px;box-shadow:inset 0 0 0 2px var(--line);min-height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px 8px 8px}
+.tile .ar{font-size:var(--f,40px);line-height:2.1;text-align:center;white-space:nowrap}
+.verse .tile .ar{white-space:normal}
+.tile .sp{font-size:calc(var(--f)*.76)}details.tip summary::after{content:'+';margin-inline-start:8px;font-size:22px}details.tip[open] summary::after{content:'–'}
+.tile small{color:var(--soft);font-size:13px;direction:ltr}
+.tile.on{background:var(--tint);box-shadow:inset 0 0 0 3px var(--c)}
+.tile.right{background:#2c7a4b;color:#fff;box-shadow:none}.tile.wrong{background:#b3372a;color:#fff;box-shadow:none}
+.big{flex:1;display:grid;place-items:center;background:var(--tint);border-radius:24px;min-height:230px;padding:10px 14px;text-align:center}
+.big.on{box-shadow:inset 0 0 0 4px var(--c)}
+.big .ar{line-height:2.15}.big small{color:var(--soft);display:block;font-size:14px}
+.count{display:flex;justify-content:space-between;align-items:center;gap:14px;color:var(--soft);font-size:15px;margin-bottom:10px}
+.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.acts .full{grid-column:1/-1}.acts .btn{display:flex;align-items:center;justify-content:center;gap:8px;line-height:1.2;padding-inline:10px}
+.rec{background:#b3372a!important;color:#fff!important;box-shadow:none!important}
+.note{font-size:14px;color:var(--soft);margin-top:10px}
+.sw{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px}.sw input{width:22px;height:22px;accent-color:var(--c)}
+.end{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;text-align:center;padding-block:30px}.end strong{font-size:60px;line-height:1.1;font-weight:600;color:var(--ink)}
+.signs{display:grid;gap:0;margin:0}.signs div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px;align-items:center;border-bottom:1px solid var(--line);min-height:76px}.signs dt{font-size:34px;line-height:1.9;text-align:center}.signs dd{margin:0}
+</style>
+<div class="top"><div class="wrap"><button class="back" id="toBook"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span></span></button><h2 id="lt"></h2><div id="tabs" role="tablist"></div></div></div>
+<div id="pane" class="wrap"></div>
+</main>
+
+<main id="more" hidden>
+<style>
+.b7,.b8{--tint:color-mix(in srgb,var(--c) 14%,var(--bg))}
+#more{min-height:100%;display:flex;flex-direction:column}#more .top .wrap{padding-bottom:18px}#mt{font-size:30px}
+#mp{flex:1;width:100%;padding-block:16px max(28px,env(safe-area-inset-bottom));display:flex;flex-direction:column}
+#mp h2{margin:20px 0 4px}#mp h2:first-child{margin-top:0}
+.rows{list-style:none;margin:0;padding:0}.rows button{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;text-align:start;min-height:68px;border-bottom:1px solid var(--line);padding-block:10px}
+.rows b{font-weight:500;display:block;line-height:1.3;font-size:17px}.rows small{font-size:14px;color:var(--soft)}
+.tk{background:var(--c);color:var(--on);border-radius:50%;width:30px;height:30px;display:grid;place-items:center}.tk svg{width:18px;height:18px}
+.ln{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;width:100%;text-align:center;background:var(--card);border-radius:16px;box-shadow:inset 0 0 0 2px var(--line);padding:8px 14px 14px;margin-top:10px}
+.ln .ar{font-size:30px;line-height:2.1}.ln small:empty{display:none}.ln em{margin-top:8px;font-style:normal;font-weight:500}.ln small{font-size:15px;color:var(--soft);line-height:1.4}.ln u{text-decoration:none;font-size:14px;color:var(--soft);margin-top:6px}
+.ln.on{background:var(--tint);box-shadow:inset 0 0 0 3px var(--c)}
+.fig{display:block;width:100%;height:250px;object-fit:contain}.who button{padding:8px;display:grid;justify-items:center;gap:4px}.who .fig{height:130px}.panel{background:var(--tint);border-radius:22px;padding:8px}
+.act{display:grid;grid-template-columns:128px minmax(0,1fr);gap:14px;align-items:center;border-bottom:1px solid var(--line);padding-block:12px}.act .fig{height:138px}.act .panel{padding:4px}.act h3{margin:0 0 3px;font-size:18px;font-weight:600;line-height:1.25}.act p{font-size:15px}
+.wv{margin-top:26px}.wv h3{margin:0;font-size:21px;font-weight:600;line-height:1.25}.wv p{margin:2px 0 10px}.mv8{border-radius:22px;overflow:hidden;cursor:pointer;width:min(100%,460px,calc(38vh*var(--a)));margin:0 auto;background:var(--tint)}.wv .mv8{width:min(100%,460px,calc(64vh*var(--a)))}.mvs{cursor:default}.mv8 i{display:block;background-size:400% 200%;background-repeat:no-repeat}.mv8+.mvb+h2{margin-top:12px}.mvb{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;max-width:460px;margin:10px auto 0}.mvn{display:flex;gap:6px}.mvn i{font-style:normal;font-weight:600;font-size:15px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 2px var(--line)}.mvn .f{background:var(--c);color:var(--on);box-shadow:none}.mvb button{min-height:44px;padding:0 14px;border-radius:12px;font-weight:600;font-size:15px;box-shadow:inset 0 0 0 2px var(--line)}.mvb [aria-pressed=true]{background:var(--tint);box-shadow:inset 0 0 0 3px var(--c)}
+.chips{display:flex;gap:8px;margin-bottom:12px}.chips button{min-height:44px;flex:1;border-radius:12px;font-weight:500;font-size:15px;box-shadow:inset 0 0 0 2px var(--line)}.chips [aria-pressed=true]{background:var(--c);color:var(--on);box-shadow:none}
+.vol{display:inline-block;background:var(--tint);border-radius:8px;padding:3px 10px;font-size:14px;font-weight:500;margin-top:8px}
+.nt{margin:12px 0 0;padding-inline-start:24px}.nt li{padding:7px 0}.nt b{font-weight:500}.nt .vol{margin:0 0 0 10px}.ct{width:100%;margin-top:14px;display:grid;gap:8px;text-align:center}.ct .dots{width:120px;margin:auto}.nav{position:sticky;bottom:0;display:grid;grid-template-columns:1fr 2fr;gap:10px;background:var(--bg);padding-block:12px max(12px,env(safe-area-inset-bottom));margin-top:auto}
+.way{display:grid;gap:12px;margin-top:14px}.way button{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;align-items:center;text-align:start;border-radius:20px;box-shadow:inset 0 0 0 2px var(--line);padding:10px}.way [aria-pressed=true]{box-shadow:inset 0 0 0 4px var(--c)}.way .fig{height:112px}.way b{display:block}.way small{font-size:14px;color:var(--soft);display:block;line-height:1.4}
+.tb{width:100%;border-collapse:collapse;margin-top:10px}.tb th,.tb td{text-align:center;padding:12px 4px;border-bottom:1px solid var(--line);font-size:15px}.tb th:first-child,.tb td:first-child{text-align:start;font-weight:600}.tb thead th{font-weight:500;color:var(--soft);font-size:14px}.tb .f{font-weight:600;font-size:19px;background:var(--tint)}
+.tb.sm th,.tb.sm td{padding-inline:2px}.tb.sm thead th{font-size:12px}.tb.sm td:first-child{font-size:14px}.tb.sm td:last-child{font-weight:600}.lk{color:var(--soft);text-decoration:underline;min-height:44px;text-align:start}
+#two{display:grid;grid-template-columns:1fr 1fr}#two button{background:var(--c);color:var(--on);min-height:104px;padding:14px 18px;text-align:start}#two b{display:block;font-size:21px;font-weight:600}#two span{font-size:15px}
+</style>
+<div class="top"><div class="wrap"><button class="back" id="mb"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span></span></button><h1 id="mt"></h1></div></div>
+<div id="mp" class="wrap"></div>
+</main>
+
+<script src="lessons.js"></script>
+<script src="salah.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const ic={play:'<svg class="ic" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 010 7M19 6a8.500 8.500 0 010 12"/></svg>',mic:'<svg class="ic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>',stop:'<svg class="ic" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>',ok:'<svg class="ic" viewBox="0 0 24 24"><path d="M5 13l5 5 9-11"/></svg>'};
+const all=BOOKS.flatMap((b,i)=>b.lessons.map(l=>(l.b=i,l)));
+
+/* ---------- readers and progress: kept on this device and, where available, privately with the signed-in account ---------- */
+const KEY='quran-steps-v1',CUR='quran-steps-reader';
+const pics={moon:'<path d="M20 14.500A8.500 8.500 0 119.500 4a7 7 0 0010.500 10.500z"/>',star:'<path d="M12 2.500l2.900 6.200 6.600.8-4.900 4.600 1.300 6.700L12 17.500l-5.900 3.300 1.300-6.700L2.500 9.500l6.600-.8z"/>',sun:'<circle cx="12" cy="12" r="4.600"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" stroke-width="2.200" stroke-linecap="round"/>',leaf:'<path d="M4 20C3 9 9 3 21 3c0 12-6 17-14 15z"/>',drop:'<path d="M12 2.500c4 5 7 8.300 7 12a7 7 0 01-14 0c0-3.700 3-7 7-12z"/>',boat:'<path d="M3 15h18l-3 6H6zM11 3v10H4zM13 6l6 7h-6z"/>'},pk=Object.keys(pics);
+const pic=k=>`<svg class="pic" viewBox="0 0 24 24" aria-hidden="true">${pics[k]||pics.star}</svg>`;
+const fresh=()=>({l:{},last:null,auto:false}),copy=x=>JSON.parse(JSON.stringify(x));
+const norm=x=>{x=x&&typeof x==='object'?copy(x):{};return x.kids?{kids:x.kids,gone:x.gone||[],d:x.d||{},old:x.old||null}:{kids:[],gone:[],d:{},old:x.l&&Object.keys(x.l).length?{l:x.l,last:x.last||null,auto:!!x.auto}:null}};
+let S=norm(null),cur=null,P=fresh();
+try{S=norm(JSON.parse(localStorage.getItem(KEY)||'null'));cur=localStorage.getItem(CUR)}catch(e){}
+let adult=false;
+const pick=id=>{adult=!!(S.kids.find(k=>k.id===id)||{}).a;cur=S.kids.some(k=>k.id===id)?id:null;P=cur?(S.d[cur]||(S.d[cur]=fresh())):fresh();try{cur?localStorage.setItem(CUR,cur):localStorage.removeItem(CUR)}catch(e){}};
+pick(cur);
+let ref=null,busy=false,dirty=false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){} dirty=true;push()}
+async function push(){if(!ref||busy||!dirty)return;busy=true;dirty=false;try{await ref.set(copy(S))}catch(e){}busy=false;if(dirty)setTimeout(push,1500)}
+const prog=id=>P.l[id]||(P.l[id]={k:{},q:null,t:0});
+function merge(r){r=norm(r);S.gone=[...new Set([...S.gone,...r.gone])];
+  for(const k of r.kids){const x=S.kids.find(x=>x.id===k.id);if(!x)S.kids.push(k);else if((k.at||0)>(x.at||0)){x.a=k.a;x.lk=k.lk;x.op=k.op;x.at=k.at}if(x&&(k.wt||0)>(x.wt||0)){x.sw=k.sw;x.sg=k.sg;x.wt=k.wt}}
+  S.kids=S.kids.filter(k=>!S.gone.includes(k.id));if(!S.old&&!S.kids.length)S.old=r.old;
+  for(const id in r.d){if(S.gone.includes(id))continue;const a=S.d[id]||(S.d[id]=fresh()),b=r.d[id];for(const k in b.l||{})if(!a.l[k]||(b.l[k].t||0)>(a.l[k].t||0))a.l[k]=b.l[k];for(const k in b.x||{}){const X=a.x||(a.x={});if(!X[k]||(b.x[k].t||0)>(X[k].t||0))X[k]=b.x[k]}if(b.c){const A=a.c||(a.c={});for(const y in b.c){const m=b.c[y],o=A[y];if(!o)A[y]=m;else if(o._!=null||m._!=null)A[y]={_:Math.max(...[o,m].map(z=>Object.values(z).reduce((x,q)=>x+q,0)))};else for(const k in m)o[k]=Math.max(o[k]||0,m[k])}}if(b.fp&&(!a.fp||b.fp.t>a.fp.t))a.fp=b.fp;for(const k in b.y||{}){const Y=a.y||(a.y={});if(Math.abs(b.y[k])>Math.abs(Y[k]||0))Y[k]=b.y[k]}for(const y in b.r||{}){const R=a.r||(a.r={}),m=b.r[y],o=R[y];if(!o){R[y]=m;continue}if((m.t||0)>(o.t||0)){o.s=m.s;o.n=m.n;o.t=m.t}for(const k in m.d||{}){const D=o.d||(o.d={});if(Math.abs(m.d[k])>Math.abs(D[k]||0))D[k]=m.d[k]}}if(b.t){if(!a.t||b.t.d>a.t.d)a.t=b.t;else if(a.t.d===b.t.d)Object.assign(a.t.done,b.t.done)}for(const k in b.gp||{}){const G=a.gp||(a.gp={});if(!G[k]||b.gp[k].t>G[k].t)G[k]=b.gp[k]}for(const k in b.g||{})(a.g||(a.g={}))[k]=b.g[k];if(!a.last)a.last=b.last||null}
+  for(const id of S.gone)delete S.d[id]}
+(async()=>{try{
+  if(!window.claude||!claude.use)return;
+  const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user)return;
+  const id=await user.id();if(!id)return;
+  const r=db.doc('data/users/'+id+'/progress'),s=await r.get();
+  if(s.metadata&&s.metadata.fromCache)return;
+  if(s.exists){merge(s.data());pick(cur);if(!$('home').hidden&&cur)home();else if(!$('who').hidden&&$('form').hidden||!cur)who()}
+  ref=r;dirty=true;push();
+}catch(e){}})();
+const known=l=>Object.values(prog(l.id).k).filter(Boolean).length;
+const done=l=>l.signs?!!prog(l.id).q:known(l)>=l.items.length;
+/* one star for reading every card, one for a quiz score of 70% or more, one for full marks */
+const stars=l=>{const q=prog(l.id).q||0;return l.signs?(q?3:0):(done(l)?1:0)+(q>=70?1:0)+(q>=100?1:0)};
+const star=(g,c='')=>`<svg class="star ${g?'got':''} ${c}" viewBox="0 0 24 24" aria-hidden="true">${pics.star}</svg>`;
+const row=(n,c='',from=9)=>`<span class="stars ${c}" role="img" aria-label="${n} of 3 stars">${[0,1,2].map(i=>star(i<n,i<n&&i>=from?'new':'')).join('')}</span>`;
+/* children: a lesson opens once the one before it is read through and its quiz scores 70% or more */
+const kid=()=>S.kids.find(k=>k.id===cur)||{};
+const passed=l=>l.signs?!!prog(l.id).q:done(l)&&(prog(l.id).q||0)>=70;
+const steps=()=>!adult&&kid().lk!==false;
+const isOpen=l=>{if(!steps())return true;const i=all.indexOf(l);return i===0||!!(kid().op||{})[l.id]||known(l)>0||!!prog(l.id).q||passed(all[i-1])};
+const lockIc='<svg class="padlock" viewBox="0 0 24 24" role="img" aria-label="Locked"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>';
+let back=null;
+function sheet(h){back=back||document.activeElement;$('shade').hidden=false;$('sheet').innerHTML=h;const f=$('sheet').querySelector('input,button');f&&f.focus()}
+function shut(){$('shade').hidden=true;$('sheet').innerHTML='';back&&back.isConnected&&back.focus();back=null}
+$('shade').onclick=e=>{if(e.target===$('shade'))shut()};addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('shade').hidden)shut()});
+function grown(then,msg=''){const a=12+(Math.random()*8|0),b=6+(Math.random()*4|0);
+  sheet(`<form id="gf" style="display:grid;gap:12px"><h2 id="sht">Ask a grown-up</h2><label>${msg||'To carry on, a grown-up needs to answer this.'}<br><b>What is ${a} × ${b}?</b><input id="ans" inputmode="numeric" autocomplete="off"></label><button class="btn">Check</button><button type="button" class="btn line" id="gx">Close</button></form>`);
+  $('gx').onclick=shut;$('gf').onsubmit=e=>{e.preventDefault();if(+$('ans').value===a*b){shut();then()}else grown(then,'That isn’t right. Here is a different one.')}}
+function locked(l){const pv=all[all.indexOf(l)-1];hush();
+  sheet(`<h2 id="sht">Not open yet</h2><p>First finish <b>${esc(pv.title)}</b> at stop ${pv.b+1}. ${pv.signs?'Learn all the signs.':'Read every card and get two stars.'}</p><button class="btn" id="kg">Go to my next lesson</button><button class="btn line" id="gu">For grown-ups: open it early</button>`);
+  $('kg').onclick=()=>{shut();const n=due();B=n.b;open(n)};
+  $('gu').onclick=()=>grown(()=>{sheet(`<h2 id="sht">${esc(l.title)}, stop ${l.b+1}</h2><button class="btn" id="o1">Open this lesson for ${esc(kid().n)}</button><button class="btn line" id="o2">Open every lesson for ${esc(kid().n)}</button><button class="btn line" id="o3">Cancel</button>`);
+    const f=(all_)=>{const k=kid();if(all_)k.lk=false;else k.op=Object.assign({},k.op,{[l.id]:1});k.at=Date.now();save();shut();B=l.b;open(l)};
+    $('o1').onclick=()=>f(false);$('o2').onclick=()=>f(true);$('o3').onclick=shut})}
+const due=()=>all.find(l=>isOpen(l)&&!passed(l))||all[all.length-1];
+const total=()=>all.reduce((a,l)=>a+stars(l),0);
+
+/* ---------- sound ---------- */
+let ac=null,live=[],token=0;const bufs={};
+function ctx(){if(!ac){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}ac=new (window.AudioContext||window.webkitAudioContext)()}if(ac.state!=='running')ac.resume();return ac}
+function load(n){return bufs[n]||(bufs[n]=fetch('audio/'+n+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>new Promise((y,x)=>ctx().decodeAudioData(a,y,x))).catch(e=>{delete bufs[n];throw e}))}
+function hush(){token++;live.forEach(s=>{try{s.stop()}catch(e){}});live=[];document.querySelectorAll('.on').forEach(e=>e.classList.remove('on'))}
+async function play(l,it,el){hush();const me=token;ctx();let b;
+  try{b=await load(it.q?'letters':l.id)}catch(e){if(me===token)say('The sound didn’t load. Check your connection and tap again.');return false}
+  if(me!==token)return false;
+  el&&el.classList.add('on');
+  let t=ac.currentTime+.04;const cuts=it.q?it.q.map(k=>SYL[k]):[it.a];
+  for(const [o,d] of cuts){const s=ac.createBufferSource();s.buffer=b;s.connect(ac.destination);s.start(t,o,d);live.push(s);t+=d+(it.q?.1:0)}
+  return new Promise(r=>setTimeout(()=>{if(me===token){el&&el.classList.remove('on');r(true)}else r(false)},(t-ac.currentTime)*1000+60))}
+let said;function say(m){const pn=$($('more').hidden?'pane':'mp'),n=pn.querySelector('.say')||pn.appendChild(Object.assign(document.createElement('p'),{className:'note say'}));n.setAttribute('role','status');n.textContent=m;clearTimeout(said);said=setTimeout(()=>n.remove(),6000)}
+
+/* ---------- screens ---------- */
+let B=0,L=all[0],tab='learn';
+const show=id=>{hush();stopRec(true);for(const m of ['who','home','book','lesson','more'])$(m).hidden=m!==id;scrollTo(0,0)};
+let rm=false,np='moon',na=false,ng=false;
+const drawAge=()=>{for(const b of $('age').children)b.setAttribute('aria-pressed',(b.dataset.a==='1')===na);$('pg').hidden=na;$('pal2f').innerHTML=`<div id="pal2">${[0,1].map(g=>`<button type="button" data-g="${g}" aria-pressed="${!!g===ng}">${pal(!!g)}${g?'Aminah':'Ali'}</button>`).join('')}</div>`};
+$('pg').onclick=e=>{const b=e.target.closest('[data-g]');if(b){ng=b.dataset.g==='1';drawAge()}};
+$('age').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const w=b.dataset.a==='1',set=()=>{na=w;drawAge()};if(w&&S.kids.some(k=>!k.a&&k.lk!==false))grown(set);else set()};
+$('style').onclick=()=>{const f=()=>{const k=kid();k.a=!k.a;k.at=Date.now();pick(cur);save();home()};steps()?grown(f):f()};
+$('lk').onclick=()=>{const f=()=>{const k=kid();k.lk=k.lk===false;k.at=Date.now();save();home()};steps()?grown(f):f()};
+function who(){show('who');$('ask').hidden=true;const ks=S.kids;
+  $('wp').textContent=rm?'Tap the reader you want to remove.':ks.length?'Tap your picture.':'Add your first reader. A nickname is fine.';
+  $('kids').innerHTML=ks.map(k=>{const keep=P;P=S.d[k.id]||(S.d[k.id]=fresh());const n=total(),dn=all.filter(done).length;P=keep;return `<button class="kid b${pk.indexOf(k.p)+1||1} ${rm?'del':''}" data-k="${esc(k.id)}">${pic(k.p)}${esc(k.n)}<small>${k.a?dn+' lesson'+(dn===1?'':'s')+' done':n+' star'+(n===1?'':'s')}</small></button>`}).join('')+(rm||!ks.length||ks.length>7?'':'<button class="kid add" data-add>Add a reader</button>');
+  $('mng').hidden=!ks.length;$('mng').textContent=rm?'Cancel':'Remove a reader';form(!ks.length)}
+function form(on){$('form').hidden=!on;if(on){np=pk.find(k=>!S.kids.some(x=>x.p===k))||'moon';drawPics();na=false;drawAge()}}
+function drawPics(){$('pics').innerHTML=pk.map((k,i)=>`<button type="button" class="b${i+1}" data-p="${k}" aria-label="${k}" aria-pressed="${k===np}">${pic(k)}</button>`).join('')}
+$('pics').onclick=e=>{const b=e.target.closest('[data-p]');if(b){np=b.dataset.p;drawPics()}};
+$('kids').onclick=e=>{if(e.target.closest('[data-add]')){form(true);$('nick').focus();return}
+  const b=e.target.closest('[data-k]');if(!b)return;const k=S.kids.find(x=>x.id===b.dataset.k);
+  if(!rm){pick(k.id);home();return}
+  $('ask').hidden=false;$('ask').innerHTML=`<p>Remove ${esc(k.n)} and all their progress? This can’t be undone.</p><button class="btn" id="yes" style="background:#b3372a;color:#fff">Remove ${esc(k.n)}</button><button class="btn line" id="nah">Keep</button>`;
+  $('yes').onclick=()=>{S.gone.push(k.id);S.kids=S.kids.filter(x=>x!==k);delete S.d[k.id];if(cur===k.id)pick(null);save();rm=false;who()};$('nah').onclick=()=>{rm=false;who()}};
+$('mng').onclick=()=>{rm=!rm;who()};
+$('form').onsubmit=e=>{e.preventDefault();const n=$('nick').value.trim()||'Reader '+(S.kids.length+1),id='r'+Date.now().toString(36);S.kids.push({id,n,p:np,a:na,at:Date.now(),sg:ng,wt:Date.now()});S.d[id]=S.old?Object.assign(fresh(),S.old):fresh();S.old=null;$('nick').value='';pick(id);save();home()};
+$('sw').onclick=()=>{rm=false;who()};
+function home(){if(!cur){who();return}show('home');const me=S.kids.find(k=>k.id===cur);
+  $('hi').textContent='Salam, '+me.n;$('sw').innerHTML=`<span class="b${pk.indexOf(me.p)+1||1}">${pic(me.p)}</span>Change reader`;$('hp').textContent=adult?'Tap to hear, read aloud, then check yourself against the recording.':steps()?'Get two stars in a lesson to open the next one.':'Tap to hear, read aloud, then check. Collect three stars in every lesson.';$('style').textContent=adult?'Switch '+me.n+' to child style':'Switch '+me.n+' to adult style';$('tot').hidden=adult;$('lk').hidden=adult;$('lk').textContent=steps()?'Open all lessons (grown-ups)':'Open lessons one at a time';
+  $('ts').textContent=(n=>n?n+' of 6 prayers done':'Learn how to pray')(Object.keys(PR).filter(k=>knows('s-'+k)).length);$('td').textContent=(n=>n?n+' of '+duaAll.length+' known':duaAll.length+' to learn')(duaAll.filter(d=>knows('d-'+d[0])).length);
+  const tt=total();if(!adult){const cn=coins();$('tot').innerHTML=star(1)+tt+coin+cn;$('tot').setAttribute('aria-label',tt+' stars and '+cn+' coins. See my rewards');$('rwt').textContent='Star chart and garden'}
+  const last=all.find(l=>l.id===P.last),nx=steps()?(last&&!passed(last)&&isOpen(last)?last:due()):last&&!done(last)?last:all[last?Math.min(all.indexOf(last)+1,all.length-1):0];
+  $('go').innerHTML=`<span>${P.last?'Continue':'Start here'}<small>${adult?'Level':'Stop'} ${nx.b+1}: ${esc(nx.title)}</small></span><svg class="ic" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>`;$('go').onclick=()=>{B=nx.b;open(nx)};today();rTile();
+  $('home').classList.toggle('sky',!adult);$('guide').hidden=$('duo').hidden=adult;$('plain').hidden=!adult;if(!adult){greet(nx);kidHome(nx);return}
+  $('bands').innerHTML=BOOKS.map((b,i)=>{const d=adult?b.lessons.filter(done).length:b.lessons.reduce((a,l)=>a+stars(l),0),m=b.lessons.length*(adult?1:3),u=adult?' lessons done':' stars';const sh=!b.lessons.some(isOpen);return `<button class="band b${i+1} ${sh?'shut':''}" data-i="${i}"><div class="wrap"><div><b>${i+1}. ${esc(b.title)}</b><span>${sh?'Opens after level '+i:d?d+' of '+m+u:esc(b.sub)}</span><i role="img" aria-label="${d} of ${m}${u}"><i style="width:${d/m*100}%"></i></i></div>${sh?lockIc:`<span class="ar" lang="ar">${b.glyph}</span>`}</div></button>`}).join('');
+}
+$('bands').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i;if(!BOOKS[i].lessons.some(isOpen)){locked(BOOKS[i].lessons[0]);return}B=i;book()};
+function book(){show('book');const b=BOOKS[B];$('book').className='b'+(B+1);$('bt').textContent=b.title;$('bs').textContent=b.sub;
+  $('ls').className=adult?'wrap':'trail';$('book').classList.toggle('kidp',!adult);if(!adult){const nw=due(),lst=all.find(l=>l.id===P.last),me=lst&&lst.b===B&&!passed(lst)?lst:nw.b===B?nw:null;$('ls').innerHTML=trail(b.lessons.map((l,i)=>({t:esc(l.title),sub:isOpen(l)?row(stars(l)):'',mark:i+1,shut:!isOpen(l),ok:passed(l),now:l===me})),122,70);return}
+  $('ls').innerHTML=b.lessons.map((l,i)=>`<li><button data-i="${i}" class="${isOpen(l)?'':'shut'}"><span class="n">${i+1}</span><span><b>${esc(l.title)}</b><small>${l.signs?l.signs.length+' signs':done(l)?'All '+l.items.length+' cards read':known(l)?known(l)+' of '+l.items.length+' cards read':l.items.length+' cards'}${adult&&!l.signs&&prog(l.id).q?', best quiz '+prog(l.id).q+'%':''}</small></span>${!isOpen(l)?lockIc:adult?(done(l)?`<span class="tick" role="img" aria-label="Done">${ic.ok}</span>`:''):row(stars(l))}</button></li>`).join('')}
+$('ls').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const l=BOOKS[B].lessons[+b.dataset.i];isOpen(l)?open(l):locked(l)};
+$('toHome').onclick=home;$('toBook').onclick=book;
+function open(l){L=l;P.last=l.id;save();show('lesson');$('lesson').className='b'+(L.b+1);$('lt').textContent=l.title;$('toBook').lastElementChild.textContent=(adult?'Level ':'Stop ')+(L.b+1);
+  $('tabs').hidden=!!l.signs;$('tabs').innerHTML=[['learn','Listen'],['read','Read'],['quiz','Quiz']].map(([k,n])=>`<button role="tab" data-t="${k}">${n}</button>`).join('');go('learn')}
+$('tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b)go(b.dataset.t)};
+function go(t){tab=t;hush();stopRec(true);for(const b of $('tabs').children)b.setAttribute('aria-selected',b.dataset.t===t);({learn,read,quiz})[t]()}
+
+const longest=l=>Math.max(...l.items.map(i=>i.t.replace(/[\u064b-\u065f\u0670\u06d6-\u06ed]/g,'').length));
+const verse=l=>l.items.some(i=>i.v);
+const size=l=>verse(l)?'--w:100%;--f:36px':longest(l)<3?'--w:104px;--f:62px':longest(l)<7?'--w:148px;--f:46px':'--w:148px;--f:34px';
+const tile=(it,i)=>`<button class="tile" data-i="${i}"><span class="ar ${it.t.includes('\u2002')?'sp':''}" lang="ar">${it.t}</span>${it.r?`<small>${esc(it.r)}</small>`:''}</button>`;
+
+function learn(){const p=$('pane');
+  if(L.signs){p.innerHTML=`<p class="tip">${esc(L.tip)}</p><dl class="signs">${L.signs.map(s=>`<div><dt class="ar" lang="ar">${s[0]}</dt><dd>${esc(s[1])}</dd></div>`).join('')}</dl><div class="acts"><button class="btn full" id="sg">I know these</button></div>`;$('sg').onclick=()=>{prog(L.id).q=100;prog(L.id).t=Date.now();save();win(0,'You know the stop signs')};return}
+  p.innerHTML=`${adult?`<p class="tip">${esc(L.tip)}</p>`:`<details class="tip"><summary>Tip for grown-ups</summary>${esc(L.tip)}</details>`}<div class="bar"><button class="btn" id="pa">Play all</button><button class="btn line" id="tr">My turn to read</button></div><div class="grid ${verse(L)?'verse':''}" style="${size(L)}">${L.items.map(tile).join('')}</div>`;
+  load(L.items[0].q?'letters':L.id).catch(()=>{});
+  let run=false;const pa=$('pa');
+  p.querySelector('.grid').onclick=e=>{const b=e.target.closest('[data-i]');if(b){run=false;pa.textContent='Play all';play(L,L.items[+b.dataset.i],b)}};
+  pa.onclick=async()=>{if(run){run=false;hush();pa.textContent='Play all';return}run=true;pa.textContent='Stop';
+    for(const b of p.querySelectorAll('.tile')){if(!run||!b.isConnected)return;b.scrollIntoView({block:'nearest'});if(!await play(L,L.items[+b.dataset.i],b))break;await new Promise(r=>setTimeout(r,450))}
+    run=false;if(pa.isConnected)pa.textContent='Play all'};
+  $('tr').onclick=()=>go('read')}
+
+/* ---------- read and check, with optional recording ---------- */
+let mr=null,stream=null,mine=null,noMic=()=>!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
+const micHelp=e=>{sheet(`<h2 id="sht">The microphone isn’t available</h2><p>${e&&e.name==='NotFoundError'?'No microphone was found on this device.':'Tap Record me again and choose Allow. If your phone doesn’t ask, turn the microphone on for this app or your browser in your phone’s settings, then try again.'}</p><p>You can still tap “Check the sound” and compare it with your own reading.</p><button class="btn" id="gx">OK</button>`);$('gx').onclick=shut};
+function stopRec(drop){if(drop&&mr)mr.onstop=null;if(mr&&mr.state!=='inactive')mr.stop();if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;mr=null;if(drop)mine=null}
+function read(){const p=$('pane'),pr=prog(L.id);let q=L.items.map((_,i)=>i).filter(i=>!pr.k[i]);const again=!q.length;if(again)q=L.items.map((_,i)=>i);if(!adult)q=q.slice(0,6);const size6=q.length,had=stars(L);let ok=0;
+  load(L.items[0].q?'letters':L.id).catch(()=>{});
+  (function card(){hush();stopRec(true);
+    if(!q.length){earn('r:'+L.id,5);const left=L.items.length-known(L);if(done(L)){win(had,'You read every card');return}
+      p.innerHTML=`<div class="end">${cheer()}<h2>${adult?'Well done, ':praise()+' '}${size6} cards read</h2><p>${left} more to ${adult?'finish this lesson':'earn your reading star'}.</p><button class="btn" id="mo">Keep going</button><button class="btn line" id="br">Stop for now</button></div>`;$('mo').onclick=read;$('br').onclick=home;return}
+    const i=q[0],it=L.items[i],n=it.t.length,f=it.v?(n>110?26:n>55?32:40):n<5?120:n<16?72:50;
+    p.innerHTML=`<div class="count"><span>Read this aloud</span><span class="dots" role="img" aria-label="${ok} of ${size6} read">${Array.from({length:size6},(_,j)=>`<i class="${j<ok?'f':''}"></i>`).join('')}</span></div><button class="big" id="bg" aria-label="Hear the correct sound"><span><span class="ar" lang="ar" style="font-size:${f}px">${it.t}</span>${it.r?`<small>${esc(it.r)}</small>`:''}</span></button>
+    <div class="acts"><button class="btn full" id="ck">${ic.play}Check the sound</button><button class="btn line" id="rc">${ic.mic}<span>Record me</span></button><button class="btn line" id="me" disabled style="opacity:.45">Play mine</button><button class="btn line" id="no">Try again later</button><button class="btn line" id="ye">${ic.ok}I got it</button></div>
+    <label class="sw"><input type="checkbox" id="au" ${P.auto?'checked':''}>Play the sound as each card opens</label>`;
+    const bg=$('bg');bg.onclick=$('ck').onclick=()=>play(L,it,bg);
+    $('no').onclick=()=>{pr.k[i]=0;pr.t=Date.now();save();q.push(q.shift());card()};
+    $('ye').onclick=()=>{pr.k[i]=1;pr.t=Date.now();save();ok++;q.shift();card()};
+    $('au').onchange=e=>{P.auto=e.target.checked;save()};
+    if(P.auto)play(L,it,bg);
+    {$('rc').onclick=async()=>{const rc=$('rc');
+        if(mr){stopRec();return}
+        hush();if(noMic()){micHelp();return}if(rc.dataset.w)return;rc.dataset.w=1;try{if(navigator.audioSession)navigator.audioSession.type='play-and-record'}catch(e){}
+        try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){delete rc.dataset.w;try{navigator.audioSession.type='playback'}catch(_){}if(rc.isConnected)micHelp(e);return}delete rc.dataset.w;
+        if(!rc.isConnected){stopRec(true);return}
+        const ch=[];mr=new MediaRecorder(stream);const type=mr.mimeType;mr.ondataavailable=e=>ch.push(e.data);
+        mr.onstop=async()=>{try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}rc.classList.remove('rec');rc.innerHTML=ic.mic+'<span>Record again</span>';
+          try{const a=await new Blob(ch,{type}).arrayBuffer();mine=await new Promise((y,x)=>ctx().decodeAudioData(a,y,x));const me=$('me');if(me){me.disabled=false;me.style.opacity=1;me.click()}}catch(e){say('That recording didn’t work. Try again.')}};
+        mr.start();rc.classList.add('rec');rc.innerHTML=ic.stop+'<span>Stop</span>'};
+      $('me').onclick=()=>{if(!mine)return;hush();ctx();const s=ac.createBufferSource();s.buffer=mine;s.connect(ac.destination);s.start();live.push(s)}}
+  })()}
+
+const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function quiz(){const p=$('pane'),n=Math.min(adult?10:6,L.items.length),had=stars(L);let k=0,ok=0;const qs=mix(L.items.map((_,i)=>i)).slice(0,n);
+  p.innerHTML=`<div class="end">${cheer(false)}<h2>Listen and choose</h2><p>Listen to each sound, then tap the card that matches. There are ${n}.</p><button class="btn" id="st">Start</button></div>`;$('st').onclick=ask;
+  function ask(){if(k>=n){const s=Math.round(ok/n*100),pr=prog(L.id);pr.q=Math.max(pr.q||0,s);pr.t=Date.now();save();earn('q:'+L.id,5);
+      win(had,ok===n?'Every one right':ok>=n*.7?'Great listening':adult?'Keep practising':'Good try. Let’s listen again',`You got ${ok} of ${n}. `+(ok===n?'':ok>=n*.7?adult?'':'Get them all right for the last star.':'Listen to the cards again, then have another go.'));return}
+    const a=qs[k],it=L.items[a],o=mix([a,...mix(L.items.map((_,i)=>i).filter(i=>L.items[i].t!==it.t&&(!it.q||(L.items[i].q||[]).length===it.q.length))).filter((i,x,r)=>r.findIndex(j=>L.items[j].t===L.items[i].t)===x).slice(0,adult&&!verse(L)?3:2)]);let first=true;
+    p.innerHTML=`<div class="count"><span>Which one did you hear?</span><span>${k+1} of ${n}</span></div><div class="bar"><button class="btn" id="hr">Hear it again</button></div><div class="grid ${verse(L)?'verse':''}" style="${verse(L)?'--w:100%;--f:28px':'--w:100%;--f:'+(longest(L)<3?70:longest(L)<7?56:44)+'px'}">${o.map(i=>tile({t:L.items[i].t},i)).join('')}</div>`;
+    $('hr').onclick=()=>play(L,it);play(L,it);
+    p.querySelector('.grid').onclick=e=>{const b=e.target.closest('[data-i]');if(!b||b.classList.contains('wrong')||p.querySelector('.right'))return;
+      if(+b.dataset.i===a){b.classList.add('right');if(first)ok++;k++;$('hr').textContent=k<n?'Next':'See score';$('hr').onclick=ask}
+      else{b.classList.add('wrong');first=false;play(L,it)}}}}
+function win(had,title,text=''){const n=stars(L),p=$('pane'),ni=all[all.indexOf(L)+1],nxOpen=!ni||isOpen(ni);hush();if(n>had)earn('z:'+L.id+'-'+n,(n-had)*10);const more=!L.signs&&!done(L)?['read','Read the cards']:!L.signs&&n<3?['quiz',tab==='quiz'?'Try the quiz again':'Take the quiz']:null;
+  const good=n>had||tab!=='quiz'||n>1,lv=!adult&&BOOKS[L.b].lessons.every(passed)&&!knows('lv-'+L.b);if(lv){stopDone();return}
+  p.innerHTML=`<div class="end">${cheer(good)}${adult?'':row(n,'xl',had)}<h2>${title}</h2>${text?`<p>${text}</p>`:n===3&&!adult?'<p>All three stars collected.</p>':''}${more?`<button class="btn" id="mr">${more[1]}</button>`:''}${nxOpen?`<button class="btn ${more?'line':''}" id="nx">Next lesson</button>`:`<p>${done(L)?'Get at least '+Math.ceil(Math.min(6,L.items.length)*.7)+' right in the quiz to open the next lesson.':'Read every card to open the next lesson.'}</p>`}</div>`;
+  if(more)$('mr').onclick=()=>go(more[0]);if(nxOpen)$('nx').onclick=next}
+function next(){const i=all.indexOf(L);if(i<all.length-1){const n=all[i+1];if(!isOpen(n)){locked(n);return}if(n.b!==L.b){B=n.b;book()}else open(n)}else home()}
+/* ---------- Salah and duas ---------- */
+const knows=k=>!!((P.x||{})[k]||{}).v,mark=(k,v)=>{(P.x||(P.x={}))[k]={v:v?1:0,t:Date.now()};save();const c=v&&COIN[k.slice(0,2)];if(c)earn(c[0]+':'+k,c[1])};
+const tick=k=>knows(k)?`<span class="tk" role="img" aria-label="Known">${ic.ok}</span>`:'';
+const way=()=>kid().sw||'h',girl=()=>!!kid().sg;
+let mback=home;
+/* adult style: the same lessons without the child wording */
+const grownUp=h=>h.replace('with a grown-up','when you feel ready').replace('Tell a grown-up you trust','Tell someone you trust').replace(/A grown-up/g,'A teacher').replace(/a grown-up/g,'a teacher').replace('Boys fold','Men fold').replace('How does your family pray?','Which way do you pray?').replace('what your family does','what to do').replace('If your family or teacher','If your teacher').replace('Your family may use another one','You may know another one').replace('Ask yours, and tap','Ask your teacher, and tap');
+function view(c,title,label,fn,html){if(adult){html=grownUp(html);title=grownUp(title)}show('more');$('more').className=c;$('mt').textContent=title;$('mb').lastElementChild.textContent=label;mback=fn;$('mp').innerHTML=html}
+$('mb').onclick=()=>mback();
+/* pictures: hand position depends on the family's way of praying; salam is seen from behind so that right is right */
+const pi=n=>`<img class="fig" src="pic/${n}.webp" width="512" height="512" alt="">`;
+const pname=(p,g=girl(),w=way())=>{const h=w==='h';return g?'girl-'+{takbir:'01',fold:'02',ruku:'03',stand:'04',sujud:'05',sit:'06',point:'07',right:'08',left:'09',dua:'10'}[p]:'boy-'+{takbir:h?'01':'02',fold:h?'03':'04',ruku:'05',stand:'06',sujud:'07',sit:'08',point:'09',right:'10',left:'11',dua:'12'}[p]};
+const fig=(p,g,w)=>pi(pname(p,g,w));
+const wash=p=>pi('wudu-0'+(['hands','mouth','nose','face','arms','head','ears','feet'].indexOf(p)+1));
+const lines=k=>{const s=SAY[k];if(s.l){const l=all.find(x=>x.id===s.l[0]);return l.items.slice(s.l[1],s.l[1]+s.l[2]).map((i,n)=>[i.t,s.t[n],s.m[n],null,[l.id,i.a]])}return s.x};
+let LN=[];
+const src=r=>{if(r[4])return r[4];if(!r[3])return null;const [f,n]=[].concat(r[3]);return ['x-'+f,XA[f][n||0]]};
+const line=r=>{const a=src(r),i=LN.push(a)-1,h=`<span class="ar" lang="ar">${r[0]}</span><em>${esc(r[1])}</em><small>${esc(r[2])}</small>`;return a?`<button class="ln" data-n="${i}">${h}</button>`:`<div class="ln">${h}<u>No recording. Ask a grown-up to teach you.</u></div>`};
+let run2=0;
+const hit=(n,el)=>play({id:LN[n][0]},{a:LN[n][1]},el);
+$('mp').addEventListener('click',e=>{const b=e.target.closest('.ln[data-n]');if(b){run2++;stopAll();hit(+b.dataset.n,b)}});
+const stopAll=()=>{const b=$('mp').querySelector('.pl');if(b)b.innerHTML=ic.play+'Play';};
+async function playAll(btn){if(btn.dataset.r){delete btn.dataset.r;run2++;hush();stopAll();return}const me=++run2;btn.dataset.r=1;btn.innerHTML=ic.stop+'Stop';
+  for(const b of $('mp').querySelectorAll('.ln[data-n]')){if(me!==run2||!b.isConnected)return;b.scrollIntoView({block:'center'});if(!await hit(+b.dataset.n,b))break;await new Promise(r=>setTimeout(r,350))}
+  if(btn.isConnected&&me===run2){delete btn.dataset.r;stopAll()}}
+const plBtn=c=>`<button class="btn pl ${c||''}" style="display:flex;align-items:center;justify-content:center;gap:8px">${ic.play}Play</button>`;
+const bindPl=()=>{const b=$('mp').querySelector('.pl');if(b)b.onclick=()=>playAll(b)};
+
+const PR={fajr:['Fajr','Before sunrise',2,2],dhuhr:['Dhuhr','After midday',4,0],asr:['Asr','Afternoon',4,0],maghrib:['Maghrib','Just after sunset',3,2],isha:['Isha','Night',4,2],witr:['Witr','After Isha, with Dua Qunoot',3,0]};
+/* every prayer in the order it is prayed: [kind, rak‘ahs, 1 = optional extra] */
+const UN={h:{fajr:[['sunnah',2],['fard',2]],dhuhr:[['sunnah',4],['fard',4],['sunnah',2],['nafl',2,1]],asr:[['sunnah',4,1],['fard',4]],maghrib:[['fard',3],['sunnah',2]],isha:[['sunnah',4,1],['fard',4],['sunnah',2],['nafl',2,1],['witr',3],['nafl',2,1]]},
+s:{fajr:[['sunnah',2],['fard',2]],dhuhr:[['sunnah',2],['fard',4],['sunnah',2]],asr:[['fard',4]],maghrib:[['fard',3],['sunnah',2]],isha:[['fard',4],['sunnah',2],['witr',3]]}};
+const units=k=>UN[way()][k],ukey=(k,i)=>{const u=units(k)[i];return u[0]==='fard'?'s-'+k:u[0]==='witr'?'s-witr':'s-'+k+'-'+units(k).slice(0,i).filter(x=>x[0]===u[0]).length+u[0]+u[1]};
+const ulist=k=>units(k).map(u=>u[1]+' '+u[0]).join(', ');
+const wayName=()=>way()==='h'?'Hanafi':'Shafi‘i and Hanbali';
+function salah(){if(!kid().sw){ways();return}LN=[];
+  const r=(k,n,t)=>`<li><button data-v="${k}"><span><b>${n}</b><small>${t}</small></span>${tick('s-'+k)}</button></li>`;
+  view('b7','Salah','Home',home,`<ul class="rows">${r('chart','My prayer chart',adult?'Tick the five daily prayers as you pray them':'Start with one prayer and add one each month')}</ul><h2>Get ready</h2><ul class="rows">${r('wudu','Wudu','Washing before you pray, with pictures')}${r('acts','The actions','Each position and how to stand, bow and sit')}${r('words','The words','The Arabic, how to say it, and what it means')}</ul><h2>Pray step by step</h2><ul class="rows">${Object.keys(PR).map(k=>r(k,PR[k][0],k==='witr'?'3 rak‘ahs. '+PR[k][1]:ulist(k))).join('')}</ul><h2>Good to know</h2><ul class="rows">${r('count','How many rak‘ahs?','A chart of every fard, sunnah, nafl and witr')}</ul><button class="lk" id="cw" style="margin-top:14px">Showing the ${wayName()} way, with ${adult?girl()?'a girl':'a boy':girl()?'Aminah':'Ali'} in the pictures. Change</button><p class="note">Muslims pray in slightly different ways. If your family or teacher does something differently, follow them.</p>`);
+  $('cw').onclick=ways;for(const b of $('mp').querySelectorAll('[data-v]'))b.onclick=()=>{const v=b.dataset.v;v==='witr'?pray('witr'):PR[v]?prayer(v):({chart:()=>{pw=0;pAll=false;prayChart()},wudu:wuduV,acts,words,count})[v]()}}
+function ways(){let w=kid().sw||'',g=girl();const go2=()=>{view('b7','How does your family pray?',kid().sw?'Salah':'Home',kid().sw?salah:home,`<p>Both ways are right. If you are not sure, ask a grown-up.</p><div class="way"><button data-w="h" aria-pressed="${w==='h'}"><span class="panel">${fig('fold',g,'h')}</span><span><b>Hanafi</b><small>Boys fold their hands below the navel. Hands are raised at the start. Qunoot in Witr is read before bowing.</small></span></button><button data-w="s" aria-pressed="${w==='s'}"><span class="panel">${fig('fold',g,'s')}</span><span><b>Shafi‘i or Hanbali</b><small>Hands are folded on or near the chest, and raised again when bowing and rising. Qunoot in Witr is read after bowing.</small></span></button></div><h2>Who is in the pictures?</h2><div class="chips who"><button data-g="0" aria-pressed="${!g}">${pi('boy')}${adult?'Boy':'Ali'}</button><button data-g="1" aria-pressed="${g}">${pi('girl')}${adult?'Girl':'Aminah'}</button></div><button class="btn" id="wk" ${w?'':'disabled style="opacity:.45"'}>Save</button>`);
+  for(const b of $('mp').querySelectorAll('[data-w]'))b.onclick=()=>{w=b.dataset.w;go2()};for(const b of $('mp').querySelectorAll('[data-g]'))b.onclick=()=>{g=b.dataset.g==='1';go2()};
+  $('wk').onclick=()=>{const k=kid();k.sw=w;k.sg=g;k.wt=Date.now();save();salah()}};go2()}
+const knowBtn=(k,t='I know this')=>`<button class="btn line" id="kn">${knows(k)?'Mark as not known yet':t}</button>`;
+const bindKn=(k,then)=>{$('kn').onclick=()=>{mark(k,!knows(k));then()}};
+const act=(f,t,d)=>`<div class="act"><div class="panel">${f}</div><div><h3>${t}</h3><p>${d}</p></div></div>`;
+/* moving pictures: 8 frames in a 4 x 2 sheet. key: {f: sheet, q: frames in order, n: times to play, a: width / height, p: frame to show when movement is turned off} */
+const MV={hands:{f:'mouth',q:[0,1,1,5,1,5,6,7],n:3,p:1},mouth:{n:3},nose:{n:3},face:{n:3},arms:{n:3},feet:{n:3},ears:{p:2},head:{a:0.885,q:[0,1,2,3,4,4,5,6,7],p:2},
+takbir:{a:0.497,q:[0,1,2,3,3,4,5,6,7,7],p:3},takbirS:{f:'takbirs',a:.518,q:[0,1,2,3,3,5,6,7],p:3},rukuS:{f:'rukus',a:.518,q:[0,1,2,2,3,4,5,6,7],p:7},standS:{f:'rises',a:.518,q:[0,1,2,3,4,4,5,6,7],p:4},pointS:{f:'point',a:0.546,q:[0,1,2,3,3],p:3},ruku:{f:'bow',a:0.612,q:[4,3,2,1,0,0],p:0},stand:{f:'bow',a:0.612,q:[0,0,1,2,3,4,5,7],p:7},sujud:{f:'down',a:0.621,p:7},sujud2:{f:'down',a:0.621,q:[2,2,3,4,5,6,7],p:7},sit:{a:0.685,p:7},point:{a:0.546,q:[0,1,2,3,3,4,4,5,6,7],p:3},right:{f:'salam',a:0.58,q:[0,0,1,2,3,3],p:3},left:{f:'salam',a:0.58,q:[5,5,6,7,7],p:7},
+/* Aminah */
+gtakbir:{f:'gtak',a:.697,q:[0,1,2,3,3,5,6,7],p:3},gruku:{f:'gruk',a:.697,q:[0,1,2,3,4,5,5],p:5},grukuS:{f:'gruk',a:.697,q:[6,7,7,1,2,3,4,5],p:5},gstand:{f:'gris',a:.697,q:[0,0,1,2,3,3],p:3},gstandS:{f:'gris',a:.697,q:[0,0,1,2,3,4,4,5,6,7],p:4},gsujud:{f:'gdown',a:.697,q:[0,3,1,2,2],p:2},gsujud2:{f:'gdown',a:.697,q:[3,3,1,2,2],p:2},gsit:{f:'gdown',a:.697,q:[2,2,1,3,3],p:3},gpoint:{f:'gpoint',a:.697,q:[0,1,2,3,3,4,4,5,6,7],p:3},gpointS:{f:'gpoint',a:.697,q:[0,1,2,3,3],p:3},gright:{f:'gsal',a:.697,q:[0,0,1,2,2],p:2},gleft:{f:'gsal',a:.697,q:[3,3,4,5,6,6],p:6}};
+const mvPos=f=>`${f%4*100/3}% ${f>3?100:0}%`,mvPic=(k,f)=>`<i style="aspect-ratio:${MV[k].a||1};background-image:url(pic/move-${MV[k].f||k}.webp);background-position:${mvPos(f)}"></i>`;
+const mvStill=(k,f)=>`<div class="mv8 mvs" style="--a:${MV[k].a||1}">${mvPic(k,f)}</div>`;
+const mvHtml=(k,t,d)=>`<div class="mv8" style="--a:${MV[k].a||1}" role="img" aria-label="Moving picture: ${d}" data-mv="${k}">${mvPic(k,(MV[k].q||[0])[0])}</div><div class="mvb">${MV[k].n?`<span class="mvn" aria-hidden="true">${[1,2,3].map(n=>`<i>${n}</i>`).join('')}</span>`:'<span></span>'}<button data-pl aria-label="Play again: ${t}">Play again</button><button data-sl aria-pressed="false">Slow</button></div>`;
+const washV=([k,t,d])=>`<section class="wv"><h3>${t}</h3><p>${d}</p>${MV[k]?mvHtml(k,t,d):`<div class="panel">${wash(k)}</div>`}</section>`;
+/* Salah: Ali or Aminah. Keys for Aminah start with g, and end with S where the Shafi‘i and Hanbali way is different */
+const mvK=p=>{if(p==='fold'||p==='dua')return null;const k=(girl()?'g':'')+p;return way()==='s'&&MV[k+'S']?k+'S':k},mvFold=()=>mvStill(mvK('takbir'),7),mvStand=()=>girl()?mvStill('gstand',7):mvStill('stand',7),mvSit=()=>girl()?mvStill('gsit',3):mvStill('sit',7);
+/* the picture for one step of a prayer: it moves only when the body moves, otherwise it shows the position he is already in */
+function stepPic(st,i){const p=st[i].p,b=i?st[i-1].p:'';if(p==='dua')return `<div class="panel">${fig(p)}</div>`;if(p==='fold')return mvFold();if(p==='stand'&&b!=='ruku')return mvStand();if(p==='sit'&&b!=='sujud')return mvSit();
+  return mvHtml(mvK(p==='sujud'&&b==='sit'?'sujud2':p),st[i].t,st[i].t)}
+function bindMv(){const still=matchMedia('(prefers-reduced-motion:reduce)').matches,all=[...$('mp').querySelectorAll('[data-mv]')].map(e=>{const m=MV[e.dataset.mv],q=m.q||[0,1,2,3,4,5,6,7],n=m.n||1,N=q.length,pic=e.firstChild,bar=e.nextElementSibling,nums=[...bar.querySelectorAll('i')],sl=bar.querySelector('[data-sl]');let f=0,T=0,seen=false;
+  const at=x=>pic.style.backgroundPosition=mvPos(x),draw=()=>{at(q[f%N]);nums.forEach((x,i)=>x.className=i<=(f/N|0)?'f':'')};
+  const stop=()=>{clearTimeout(T);T=0},step=()=>{if(!e.isConnected)return;draw();if(f>=n*N-1){T=0;return}T=setTimeout(()=>{f++;step()},sl.getAttribute('aria-pressed')==='true'?700:m.n?270:330)};
+  const o={e,stop,start:()=>{for(const x of all)if(x!==o)x.stop();stop();seen=true;f=0;step()},first:()=>{if(!seen)o.start()}};
+  if(still)at(m.p??0);e.onclick=bar.querySelector('[data-pl]').onclick=()=>o.start();sl.onclick=()=>{sl.setAttribute('aria-pressed',sl.getAttribute('aria-pressed')!=='true');o.start()};return o});
+  if(still||!window.IntersectionObserver||!all.length)return;const io=new IntersectionObserver(es=>{for(const x of es)if(x.isIntersecting)all.find(q=>q.e===x.target).first()},{threshold:.8});all.forEach(o=>io.observe(o.e))}
+function wuduV(){LN=[];view('b7','Wudu','Salah',salah,`<p>Make your intention in your heart, then say Bismillah. Use only the water you need.</p>${line(['بِسْمِ اللَّهِ','Bismillāh','In the name of Allah.','bismillah'])}${[['hands','1. Hands','Wash both hands up to the wrists, 3 times.'],['mouth','2. Mouth','Rinse your mouth, 3 times.'],['nose','3. Nose','Sniff in a little water and blow it out, 3 times.'],['face','4. Face','Wash your whole face, from your hairline to your chin and from ear to ear, 3 times.'],['arms','5. Arms','Wash your right arm up to and including the elbow, 3 times. Then do the left.'],['head','6. Head','Wipe your head with wet hands, once.'],['ears','7. Ears','Wipe inside and behind your ears, once.'],['feet','8. Feet','Wash your right foot up to and including the ankle, 3 times. Then do the left. Wash between your toes.']].map(washV).join('')}<h2>When you finish</h2>${line(DUAS[2][1][0][2][0])}<p class="note">You need new wudu after using the toilet, passing wind or sleeping. A grown-up can teach you the rest.</p><div class="acts">${knowBtn('s-wudu').replace('btn line','btn line full')}</div>`);bindKn('s-wudu',salah);bindMv()}
+function acts(){const h=way()==='h',g=girl();view('b7','The actions','Salah',salah,[
+  ['takbir','Takbir',`Face the qiblah. Raise your hands ${h&&!g?'to your ears':'to your shoulders'}, palms forward, and say Allahu akbar.`],
+  ['fold','Qiyam: standing',`Put your right hand over your left, ${h?g?'on your chest':'just below your navel':'on or near your chest'}. Look at the place where your head will touch the ground.`],
+  ['ruku','Ruku: bowing',`${h?'':'Raise your hands, then bow. '}${h&&g?'Bow a little, with your hands resting on your knees and your arms close to your sides.':'Bow with a flat back and hold your knees.'}`],
+  ['stand','Standing up again',`${h?'Stand up straight':'Raise your hands as you stand up straight'}, then let your arms rest at your sides. Be still for a moment.`],
+  ['sujud','Sujud',`Seven parts touch the ground: forehead with nose, two hands, two knees and the toes of both feet. ${g&&h?'Keep your arms close to your body.':'Keep your elbows up off the ground.'}`],
+  ['sit','Sitting',`${h&&g?'Sit with both feet out to your right side.':'Sit on your left foot and keep your right foot upright.'} Rest your hands near your knees.${h?'':' In the last sitting of a longer prayer, slide your left foot out under your right leg and sit on the ground.'}`],
+  ['point','Pointing in tashahhud',h?'Lift your right first finger at “lā ilāha” and lower it at “illallāh”.':'Lift your right first finger at “illallāh” and keep it lifted.'],
+  ['right','Salam to the right','Turn your head to the right and give salam.'],['left','Salam to the left','Turn your head to the left and give salam.']].map(x=>`<section class="wv"><h3>${x[1]}</h3><p>${x[2]}</p>${x[0]==='fold'?mvFold():mvHtml(mvK(x[0]),x[1],x[1])}</section>`).join('')+`<div class="acts">${knowBtn('s-acts').replace('btn line','btn line full')}</div>`);bindKn('s-acts',salah);bindMv()}
+const setKeys=()=>Object.keys(SAY).filter(k=>k!=='niyyah'&&(!SAY[k].w||SAY[k].w===way()));
+function words(){view('b7','The words','Salah',salah,`<ul class="rows">${setKeys().map(k=>`<li><button data-v="${k}"><span><b>${SAY[k].n}</b><small>${SAY[k].e}</small></span>${tick('w-'+k)}</button></li>`).join('')}</ul><p class="note">The English spelling is only a guide. Listen, and ask a teacher to check you.</p>`);
+  for(const b of $('mp').querySelectorAll('[data-v]'))b.onclick=()=>word(b.dataset.v)}
+function word(k){LN=[];const s=SAY[k],ks=setKeys(),nx=ks[ks.indexOf(k)+1];view('b7',s.n,'The words',words,`<p style="margin-bottom:12px">${s.e}</p>${lines(k).some(src)?plBtn():''}${k==='qunootH'?'<p class="note">Seven of these lines have a recording. We could not find a free-to-use recording of the others.</p>':''}${lines(k).map(line).join('')}<div class="acts">${knowBtn('w-'+k)}${nx?`<button class="btn" id="nw">Next</button>`:''}</div>`);
+  bindPl();bindKn('w-'+k,()=>nx&&knows('w-'+k)?word(nx):words());if(nx)$('nw').onclick=()=>word(nx)}
+function count(){const h=way()==='h',ks=['fajr','dhuhr','asr','maghrib','isha'],c=x=>x||'–',at=(k,t,n=0)=>(units(k).filter(u=>u[0]===t)[n]||[])[1];
+  const rows=ks.map(k=>{const U=units(k),f=U.findIndex(u=>u[0]==='fard'),bf=U.slice(0,f).reduce((a,u)=>a+u[1],0),af=(U.slice(f+1).find(u=>u[0]==='sunnah')||[])[1];return [PR[k][0],bf,U[f][1],af,at(k,'nafl'),at(k,'witr'),at(k,'nafl',1),U.reduce((a,u)=>a+u[1],0)]});
+  const cols=h?[0,1,2,3,4,5,6,7]:[0,1,2,3,5,7],hd=['Prayer','Sunnah','Fard','Sunnah','Nafl','Witr','Nafl','Total'];
+  view('b7','How many rak‘ahs?','Salah',salah,`<p>Read across: this is the order you pray them in.</p><table class="tb sm"><thead><tr>${cols.map(i=>`<th>${hd[i]}</th>`).join('')}</tr></thead>${rows.map(r=>`<tr>${cols.map(i=>`<td class="${i===2?'f':''}">${c(r[i])}</td>`).join('')}</tr>`).join('')}</table><p style="margin-top:14px"><b>Fard</b> prayers are the ones every Muslim must pray. Learn these first: 17 rak‘ahs a day.</p><p style="margin-top:8px"><b>Sunnah</b> prayers are ones the Prophet ﷺ prayed. ${h?'He kept to most of them regularly. The 4 before Asr and the 4 before Isha are extra: there is reward for praying them, and no sin if you miss them.':'These are the ones he kept to most. Praying more is good, such as 4 before Dhuhr or 4 before Asr.'}</p>${h?'<p style="margin-top:8px"><b>Nafl</b> prayers are extra prayers you choose to pray for more reward.</p>':''}<p style="margin-top:8px"><b>Witr</b> comes after Isha. ${h?'It is 3 rak‘ahs, and Hanafis treat it as necessary (wajib).':'It is an odd number of rak‘ahs. This app teaches 3, prayed as 2 and then 1.'}</p>`)}
+function build(k,u){const h=way()==='h',ex=u&&u[0]!=='fard',R=u?u[1]:PR[k][2],loud=ex?0:PR[k][3],W=k==='witr',sur=W?['kawthar','kafirun','ikhlas']:R===4?['kawthar','kafirun','ikhlas','falaq']:['kawthar','ikhlas'],segs=W&&!h?[2,1]:[R],o=[];let n=0;const up=h?'':'Raise your hands. ';
+  const add=(p,t,d,s,x)=>o.push(Object.assign({r:n,p,t,d,s:s||[]},x));
+  segs.forEach((g,si)=>{for(let i=1;i<=g;i++){n++;const last=i===g,V=i<=loud?'Read aloud':'Read quietly';
+    if(i===1){add('stand','Get ready',si?'Now stand for the last rak‘ah, which is prayed on its own.':`Stand facing the qiblah. Know in your heart that you are praying ${ex?`the ${R} ${u[0]} of ${PR[k][0]}`:W?'Witr':`the ${R} fard of ${PR[k][0]}`}.`);add('takbir','Start the prayer','Raise your hands and say:',['takbir']);add('fold','Opening praise','Fold your hands. Say this quietly:',['thana','taawwudh'])}
+    add('fold','Al-Fatihah',i>1?'You are standing again. Fold your hands and read:':'Read:',['fatihah'],W?{}:{v:V});
+    const su=(R===4&&!ex?['kawthar','ikhlas']:sur)[n-1];if(i<=2||W||ex)add('fold','A short surah',`${ex&&i>2?`In ${u[0]} prayers you read a surah in every rak‘ah. `:'Read any surah you know. '}Here is ${SAY[su].n}:`,['bismillahx',su],W?{}:{v:V});
+    if(W&&h&&n===3){add('takbir','Get ready for Qunoot','Before you bow, raise your hands and say:',['takbir']);add('fold','Dua Qunoot','Fold your hands again and read quietly. If you don’t know it yet, say “Rabbanā ātinā” from the duas.',['qunootH'])}
+    add('ruku','Bow down',up+'Say Allahu akbar as you bow. Then say the second line 3 times:',['takbir','ruku']);
+    add('stand','Stand up straight',(h?'':'Raise your hands as you rise. ')+'Say:',['rise']);
+    if(W&&!h&&n===3)add('dua','Dua Qunoot','Stay standing, hold up your hands in dua and read:',['qunootS']);
+    if(k==='fajr'&&!h&&!ex&&i===2)add('dua','Qunoot in Fajr','Shafi‘i families read Dua Qunoot here in Fajr too. Hanbali families usually don’t. Ask yours, and tap Next if you skip it.',['qunootS']);
+    add('sujud','First sujud','Say Allahu akbar as you go down. Then say the second line 3 times:',['takbir','sujud']);
+    add('sit','Sit up','Say Allahu akbar as you sit. Then say:',['takbir','between']);
+    add('sujud','Second sujud','Go down again, the same as before:',['takbir','sujud']);
+    if(i===2&&!last){add('point','Middle sitting','Say Allahu akbar and sit. Read tashahhud only, then stand up.'+(ex&&u[2]?' Some people also read salawat here, and the opening praise at the start of the next rak‘ah. Do what your teacher does.':''),['tashahhud']);add(h?'stand':'takbir','Stand up',(h?'':'Raise your hands when you are up. ')+'Say as you stand:',['takbir'])}
+    else if(!last)add('stand','Stand up','Say as you stand:',['takbir']);
+    else{add('point',W&&!h&&!si?'Sitting':'Last sitting','Say Allahu akbar and sit. Read tashahhud:',['tashahhud']);add('sit','Salawat','Stay sitting and read:',['salawat']);add('sit','A dua','Say a dua, such as this one:',['atina']);add('right','Salam to the right','Turn your head to the right and say:',['salam']);add('left','Salam to the left',W&&!h&&!si?'Turn your head to the left and say it again. One more rak‘ah to go.':'Turn your head to the left and say it again. The prayer is finished.',['salam'])}}});
+  if(!ex)add('sit','After the prayer','Stay sitting and remember Allah:',W?['quddus']:['after']);return o}
+const bis=()=>[lines('fatihah')[0]];
+const KD={fard:'Must be prayed',sunnah:'Prayed regularly by the Prophet ﷺ',nafl:'Extra, for more reward',witr:'Three rak‘ahs with Dua Qunoot'};
+function prayer(k){const U=units(k),t=U.reduce((a,u)=>a+u[1],0);view('b7',PR[k][0],'Salah',salah,`<p>${PR[k][1]}. ${t} rak‘ahs in all, prayed in this order. Tap one to learn it step by step.</p><ul class="rows" style="margin-top:8px">${U.map((u,i)=>`<li><button data-u="${i}"><span><b>${u[1]} ${u[0]}</b><small>${u[2]&&u[0]==='sunnah'?'Extra sunnah, no sin if you miss it':KD[u[0]]}</small></span>${tick(ukey(k,i))}</button></li>`).join('')}</ul><p class="note">Still learning? Start with the fard.</p>`);
+  for(const b of $('mp').querySelectorAll('[data-u]'))b.onclick=()=>pray(k,+b.dataset.u)}
+function pray(k0,ui){const list=ui!=null,u0=list?units(k0)[ui]:null,k=list&&u0[0]==='witr'?'witr':k0,u=k==='witr'?null:u0,ex=u&&u[0]!=='fard',st=build(k,u),R=u?u[1]:PR[k][2],bk=list?()=>prayer(k0):salah,bl=list?PR[k0][0]:'Salah',ti=u?`${PR[k][0]}: ${u[1]} ${u[0]}`:PR[k][0];let i=-1;
+  function intro(){i=-1;view('b7',ti,bl,bk,`${mvStill(mvK('takbir'),3)}<h2>${R} rak‘ahs</h2><p>${ex?`You read quietly${R===4?', and you read a surah after Al-Fatihah in all four rak‘ahs. In the fard you only do that in the first two':' all the way through, with a surah after Al-Fatihah in both rak‘ahs'}.`:{fajr:'You read aloud in both rak‘ahs.',dhuhr:'You read quietly all the way through.',asr:'You read quietly all the way through.',maghrib:'You read aloud in the first two rak‘ahs and quietly in the third.',isha:'You read aloud in the first two rak‘ahs and quietly in the last two. Witr comes after Isha.',witr:way()==='h'?'You sit after the second rak‘ah and stand up again. Dua Qunoot is read in the third, before you bow.':'You pray two rak‘ahs and give salam, then one more on its own. Dua Qunoot is read in the last one, after you bow.'}[k]}</p>${!ex&&['fajr','maghrib','isha'].includes(k)?'<p style="margin-top:8px">Reading aloud matters most for the person leading. If you pray alone, ask a grown-up what your family does.</p>':''}<p style="margin-top:8px">These are the steps when you pray on your own. Practise here first, then put the phone away when you really pray.</p><div class="nav" style="grid-template-columns:1fr"><button class="btn" id="sb">Start</button></div>`);$('sb').onclick=()=>step(0)}
+  function step(j){i=j;run2++;LN=[];const s=st[i],m=s.s.length===2&&s.s[0]==='takbir';
+    view('b7',ti,bl,bk,`<div class="chips" role="group" aria-label="Go to a rak‘ah">${Array.from({length:R},(_,q)=>`<button data-r="${q+1}" aria-pressed="${s.r===q+1}">Rak‘ah ${q+1}</button>`).join('')}</div>${stepPic(st,i)}<h2 tabindex="-1" id="sh">${s.t}</h2><p>${s.d}</p>${s.v?`<div><span class="vol">${s.v}</span></div>`:''}${s.s.map(q=>(q==='bismillahx'?bis():lines(q)).map(line).join('')).join('')}<div class="nav"><button class="btn line" id="pv">Back</button><button class="btn" id="nx2">${i<st.length-1?'Next':'Finish'}</button></div>`);
+    for(const q of st.slice(i+1,i+4))new Image().src='pic/'+(q.p!=='dua'?'move-'+(k=>MV[k].f||k)(mvK(q.p)||mvK('takbir')):pname(q.p))+'.webp';
+    bindMv();$('pv').onclick=()=>i?step(i-1):intro();$('nx2').onclick=()=>i<st.length-1?step(i+1):fin();
+    for(const b of $('mp').querySelectorAll('[data-r]'))b.onclick=()=>step(st.findIndex(x=>x.r===+b.dataset.r));if(LN.length>1){$('mp').querySelector('.ln').insertAdjacentHTML('beforebegin',`<div style="margin-top:12px;display:grid">${plBtn('line')}</div>`);bindPl()}}
+  function fin(){mark(list?ukey(k0,ui):'s-'+k,1);const nu=list&&units(k0)[ui+1];view('b7',ti,bl,bk,`<div class="end">${cheer()}<h2>You went through ${u?`the ${u[1]} ${u[0]}`:PR[k][0]}</h2><p>Now try it on a prayer mat with a grown-up.</p>${nu?`<button class="btn" id="n3">Next: ${nu[1]} ${nu[0]}</button>`:''}<button class="btn line" id="n4">Back to ${bl}</button></div>`);if(nu)$('n3').onclick=()=>pray(k0,ui+1);$('n4').onclick=bk}
+  intro()}
+
+const bk2=k=>k==='bismillahx'?bis():lines(k);
+for(const g of DUAS)for(const d of g[1])if(typeof d[2]==='string')d[2]=d[2].split(',').flatMap(bk2);
+const duaShow=[...DUAS.filter(g=>g[2]),...DUAS.filter(g=>!g[2])],duaAll=duaShow.flatMap(g=>g[1]),duaAsk=DUAS.filter(g=>!g[2]).flatMap(g=>g[1]);
+/* bedtime routine: [title, instruction, what to read, how many times] */
+const NIGHT=[['Durood','Start with durood, 3 times. Use this one or any you know:',['dur2'],3],['Surah Al-Ikhlas','Read it 3 times:',['bismillahx','ikhlas'],3],['Surah Al-Falaq','Read it 3 times:',['bismillahx','falaq'],3],['Surah An-Nas','Read it 3 times:',['bismillahx','nas'],3],['Blow and wipe','Cup your hands together and blow into them gently. Then wipe your hands over your head, your face and as much of your body as you can reach.',[],0,'You can also read all three surahs, then blow and wipe, and do all of that 3 times. That is how it is described in Sahih al-Bukhari 5017.'],['Ayatul Kursi','Read it once:',['kursi'],1],['Surah Al-Fatihah','Read it once:',['fatihah'],1],['Durood','Finish with durood, 3 times:',['dur2'],3]];
+const nl=q=>q.startsWith('dur')?duaAll.find(d=>d[0]===q)[2]:bk2(q);
+function night(j=-1){run2++;LN=[];const n=NIGHT.length;
+  if(j<0){view('b8','Protection before sleep','Duas',duas,`<div class="panel">${fig('dua')}</div><p style="margin-top:14px">Read these in bed or just before. It takes a few minutes.</p><ol class="nt">${NIGHT.map(s=>`<li><b>${s[0]}</b>${s[3]>1?`<span class="vol">${s[3]} times</span>`:''}</li>`).join('')}</ol><p class="note">Reading the three Quls and Ayatul Kursi before sleep is in the hadith. Starting and ending with durood, and adding Al-Fatihah, is a family practice. Yours may differ.</p><div class="nav" style="grid-template-columns:1fr"><button class="btn" id="sb">Start</button></div>`);$('sb').onclick=()=>night(0);return}
+  if(j>=n){mark('d-night',1);const d=duaAll.find(x=>x[0]==='sleep');view('b8','Protection before sleep','Duas',duas,`<div class="end">${cheer(false)}<h2>All done. Sleep well.</h2><p>Say your sleeping dua last:</p>${d[2].map(line).join('')}<button class="btn" id="n4">Back to duas</button></div>`);$('n4').onclick=duas;return}
+  const [t,d,k,x,nt]=NIGHT[j];let c=0;
+  view('b8','Protection before sleep','Duas',duas,`<div class="count"><span>Step ${j+1} of ${n}</span><span class="dots" aria-hidden="true">${NIGHT.map((_,i)=>`<i class="${i<=j?'f':''}"></i>`).join('')}</span></div>${k.length?'':`<div class="panel">${fig('dua')}</div>`}<h2 style="margin-top:6px">${t}</h2><p>${d}</p>${nt?`<p class="note">${nt}</p>`:''}${k.length?`<div style="margin-top:12px;display:grid">${plBtn('line')}</div>`:''}${k.flatMap(nl).map(line).join('')}${x>1?`<button class="btn line ct" id="ct"></button>`:''}<div class="nav"><button class="btn line" id="pv">Back</button><button class="btn" id="nx2">${j<n-1?'Next':'Finish'}</button></div>`);
+  bindPl();if(x>1){const w=()=>{$('ct').innerHTML=(c<x?`Tap each time you finish: ${c} of ${x}`:`${x} of ${x} done`)+`<span class="dots" aria-hidden="true">${Array.from({length:x},(_,i)=>`<i class="${i<c?'f':''}"></i>`).join('')}</span>`};w();$('ct').onclick=()=>{if(c<x)c++;w()}}
+  $('pv').onclick=()=>night(j-1);$('nx2').onclick=()=>night(j+1)}
+function duas(){view('b8','Duas','Home',home,`<button class="btn" id="dq">Quiz: which dua is it?</button><div style="height:14px"></div><ul class="rows"><li><button data-n><span><b>Protection before sleep</b><small>Step by step: durood, the three Quls, Ayatul Kursi and Al-Fatihah</small></span>${tick('d-night')}</button></li></ul>${duaShow.map(g=>`<h2>${g[0]}</h2><ul class="rows">${g[1].map(d=>`<li><button data-v="${d[0]}"><span><b>${d[1]}</b></span>${tick('d-'+d[0])}</button></li>`).join('')}</ul>`).join('')}`);
+  $('dq').onclick=duaQuiz;$('mp').querySelector('[data-n]').onclick=()=>night();for(const b of $('mp').querySelectorAll('[data-v]'))b.onclick=()=>dua(duaAll.find(d=>d[0]===b.dataset.v))}
+function dua(d){LN=[];const nx=duaAll[duaAll.indexOf(d)+1];view('b8',d[1],'Duas',duas,`${d[2].some(src)?plBtn():''}${d[2].map(line).join('')}${d[3]?`<p class="note">${d[3]}</p>`:''}<div class="acts">${knowBtn('d-'+d[0])}${nx?'<button class="btn" id="nd">Next dua</button>':''}</div>`);bindPl();bindKn('d-'+d[0],()=>nx&&knows('d-'+d[0])?dua(nx):duas());if(nx)$('nd').onclick=()=>dua(nx)}
+function duaQuiz(){const qs=mix(duaAsk).slice(0,8);let k=0,ok=0;(function ask(){run2++;
+  if(k>=qs.length){earn('d:quiz',5);view('b8','Duas','Duas',duas,`<div class="end">${cheer(ok>5)}<h2>${ok===8?'Every one right':ok>5?'Well done':'Good try'}</h2><p>You got ${ok} of 8.</p><button class="btn" id="q1">Play again</button><button class="btn line" id="q2">Back to duas</button></div>`);$('q1').onclick=duaQuiz;$('q2').onclick=duas;return}
+  LN=[];const d=qs[k],o=mix([d,...mix(duaAsk.filter(x=>x!==d)).slice(0,2)]);let first=true;const r=d[2][0];
+  view('b8','When do you say this?','Duas',duas,`<div class="count"><span>Listen, then choose</span><span>${k+1} of 8</span></div>${line([r[0],r[1],'',r[3]])}<div style="display:grid;gap:10px;margin-top:16px">${o.map(x=>`<button class="tile" style="min-height:60px;padding:12px;font-weight:500" data-o="${x[0]}">${x[1]}</button>`).join('')}</div><div class="acts"><button class="btn full" id="qn" hidden>${k<7?'Next':'See score'}</button></div>`);
+  const l=$('mp').querySelector('.ln');hit(0,l);$('qn').onclick=()=>{k++;ask()};
+  for(const b of $('mp').querySelectorAll('[data-o]'))b.onclick=()=>{if(!$('qn').hidden||b.classList.contains('wrong'))return;if(b.dataset.o===d[0]){b.classList.add('right');if(first)ok++;l.querySelector('small').textContent=d[2][0][2];$('qn').hidden=false;$('qn').scrollIntoView({block:'nearest'})}else{b.classList.add('wrong');first=false}}})()}
+$('two').onclick=e=>{const b=e.target.closest('[data-m]');if(b)b.dataset.m==='s'?salah():duas()};
+
+/* ---------- child style: Aminah and Ali, the path, celebrations ---------- */
+const palName=()=>kid().sg?'Aminah':'Ali',pal=(g=!!kid().sg)=>`<img class="pal" src="pic/${g?'girl':'boy'}.webp" width="512" height="512" alt="">`;
+const setPal=g=>{const k=kid();k.sg=g;k.wt=Date.now();save()};
+const cres='<svg viewBox="0 0 24 24">'+pics.moon+'</svg>',stA='<svg viewBox="0 0 24 24">'+pics.star+'</svg>';
+const cheer=(up=true,cs=null)=>adult?'':`<div class="cheer ${up?'up':''}" aria-hidden="true">${up?Array.from({length:16},(_,i)=>{const a=i/16*6.283+.2,d=95+(i%3)*32;return `<i style="--x:${Math.round(Math.cos(a)*d)}px;--y:${Math.round(Math.sin(a)*d*.8)}px;--r:${i%2?160:-140}deg;--w:${(i%4)*.09}s;--k:${(cs||['#ffb81c','#e02440','#2fb84a','#1470e6','#8a3ffc'])[i%5]}">${i%3?stA:cres}</i>`}).join(''):''}${pal()}</div>`;
+const praise=()=>['Mā shā’ Allāh','Well done','Al-ḥamdu lillāh'][Math.random()*3|0]+', '+esc(kid().n)+'!';
+/* rows: {t,sub,mark,shut,ok,now,cls}. The road runs through the middle of each disc. */
+function trail(rows,h,d,end=0){const X=i=>i%2?82:18,Y=i=>h*i+h/2,n=rows.length,at=rows.findIndex(r=>r.now),seg=(i)=>`C${X(i)} ${Y(i)+h*.62} ${X(i+1)} ${Y(i+1)-h*.62} ${X(i+1)} ${Y(i+1)}`,H=h*n+end;
+  const upto=k=>`M${X(0)} ${Y(0)}`+Array.from({length:k},(_,i)=>seg(i)).join('');
+  return `<svg class="road" viewBox="0 0 100 ${H}" preserveAspectRatio="none" style="height:${H}px" aria-hidden="true">${[" sh",""].map(q=>`<path class="todo${q}" d="${upto(n-1)}${end?`C${X(n-1)} ${Y(n-1)+h*.7} 50 ${h*n} 50 ${H}`:''}"/>`).join("")}${[" sh",""].map(q=>`<path class="did${q}" d="${upto(at<0?n-1:at)}"/>`).join("")}</svg>`
+  +rows.map((r,i)=>`<li class="${r.cls||''}"><button class="stp ${i%2?'r':''} ${r.shut?'shut':''} ${r.now?'now':''}" data-i="${i}" style="--h:${h}px;--d:${d}px"><span class="disc">${r.shut?lockIc:r.mark}${r.ok?`<span class="ok2">${ic.ok}</span>`:''}</span><span class="txt"><b>${r.t}</b>${r.sub}</span>${r.now?pal():''}</button></li>`).join('')}
+const mosque=`<svg viewBox="0 0 390 270" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g fill="#f5b81c"><path d="M196 22a11 11 0 1 0 9 17 9 9 0 1 1-9-17z"/><circle cx="60" cy="52" r="2.500"/><circle cx="104" cy="26" r="2"/><circle cx="300" cy="34" r="2.500"/><circle cx="348" cy="70" r="2"/><circle cx="30" cy="104" r="2"/></g><g fill="#f3e6c8"><path d="M92 120l12-26 12 26v130H92zM274 120l12-26 12 26v130h-24z"/><path d="M194 48h3v16h-3z"/><path d="M116 168h158v82H116z"/><path d="M140 168c0-46 26-66 55-104 29 38 55 58 55 104z"/></g><g fill="#c9a35a"><path d="M88 132h32v8H88zM270 132h32v8h-32zM116 164h158v8H116z"/></g><g fill="#2b2580"><path d="M176 250v-40c0-14 10-20 19-30 9 10 19 16 19 30v40z"/><path d="M134 232v-22c0-8 5-11 10-17 5 6 10 9 10 17v22zM236 232v-22c0-8 5-11 10-17 5 6 10 9 10 17v22zM100 176v-14c0-4 2-6 4-9 2 3 4 5 4 9v14zM282 176v-14c0-4 2-6 4-9 2 3 4 5 4 9v14z"/></g><path d="M0 250h390v20H0z" fill="#2fb84a"/><path d="M178 250h34l10 20h-54z" fill="#fff"/></svg>`;
+function kidHome(nx){const st=steps();
+  $('bands').innerHTML=`<ol class="trail">${trail(BOOKS.map((b,i)=>{const d=b.lessons.reduce((a,l)=>a+stars(l),0),m=b.lessons.length*3,sh=!b.lessons.some(isOpen);return {t:esc(b.title),sub:sh?'Opens after stop '+i:d?d+' of '+m+' stars':esc(b.sub),mark:`<span class="ar" lang="ar">${b.glyph}</span>`,shut:sh,ok:b.lessons.every(passed),now:nx.b===i&&!all.every(passed),cls:'b'+(i+1)}}),156,88,8)}</ol><div id="mosque">${mosque}${all.every(passed)?pal():''}<p>${all.every(passed)?'You reached the mosque. '+praise():'Finish all six stops to reach the mosque.'}</p></div>`}
+function greet(nx){const me=kid(),n=total();$('guide').innerHTML=`<button id="chg" aria-label="${palName()} is your guide. Change guide">${pal()}${palName()}</button><div class="say2"><h1>Salam, ${esc(me.n)}</h1><p>${!P.last?`I’m ${palName()}. Let’s learn together, step by step.`:all.every(passed)?'You finished the whole path!':`Next we’ll do “${esc(nx.title)}”.`+(steps()?' Get two stars to move along the path.':'')}</p></div>`;
+  $('chg').onclick=()=>{sheet(`<h2 id="sht">Who is your guide?</h2><div id="pal2">${[0,1].map(g=>`<button data-g="${g}" aria-pressed="${!!g===!!kid().sg}">${pal(!!g)}${g?'Aminah':'Ali'}</button>`).join('')}</div><button class="btn line" id="gx">Close</button>`);$('gx').onclick=shut;$('pal2').onclick=e=>{const b=e.target.closest('[data-g]');if(b){setPal(b.dataset.g==='1');shut();home()}}}}
+
+/* a stop is finished: every lesson read and its quiz passed. Shown once for each stop. */
+function stopDone(){const i=L.b,b=BOOKS[i],nb=BOOKS[i+1],fin=all.every(passed),got=b.lessons.reduce((a,l)=>a+stars(l),0),m=b.lessons.length*3;mark('lv-'+i,1);hush();
+  const o=document.createElement('div');o.className='lvl b'+(i+1);o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-labelledby','lvh');
+  o.innerHTML=`${fin?mosque.replace('<svg ','<svg class="msq" '):''}${cheer(true,['#fff','#ffd23f','#fff','#ffd23f','#1b1d22'])}<h2 id="lvh" tabindex="-1">${fin?'You reached the mosque!':'Stop '+(i+1)+' finished!'}</h2><div class="six" role="img" aria-label="${BOOKS.filter(x=>x.lessons.every(passed)).length} of 6 stops finished">${BOOKS.map((x,j)=>{const f=x.lessons.every(passed);return `<span class="${f?'f':''} ${j===i?'z':''}">${f?ic.ok:j+1}</span>`}).join('')}</div><p><b>${praise()}</b><br>${fin?'You finished all six stops, from Alif to full verses.':'You learned “'+esc(b.title)+'”.'} You have ${got} of ${m} stars here.${got<m?' Come back any time for the rest.':''}</p>${nb?`<button class="btn" id="nx">Go to stop ${i+2}: ${esc(nb.title)}</button>`:''}<button class="btn line" id="lh">See my path</button>`;
+  $('pane').innerHTML='';$('pane').appendChild(o);$('lvh').focus();if(nb)$('nx').onclick=()=>{if(nb.lessons.some(isOpen)){B=i+1;book()}else locked(nb.lessons[0])};$('lh').onclick=home}
+
+/* ---------- games ---------- */
+const WL=[['hands','Hands'],['mouth','Mouth'],['nose','Nose'],['face','Face'],['arms','Arms'],['head','Head'],['ears','Ears'],['feet','Feet']];
+const GM={w4:['Wudu: the first 4 steps','A short one to start with',()=>WL.slice(0,4).map(x=>[wash(x[0]),x[1]])],w8:['Wudu: all 8 steps','From hands to feet',()=>WL.map(x=>[wash(x[0]),x[1]])],
+  end:['Finish the prayer','The last sitting and salam',()=>[['point','Tashahhud'],['right','Salam to the right'],['left','Salam to the left']].map(x=>[fig(x[0]),x[1]])],
+  rk:['One rak‘ah','From takbir to the second sujud',()=>[['takbir','Takbir'],['fold','Standing and reading'],['ruku','Ruku'],['stand','Standing up again'],['sujud','Sujud'],['sit','Sitting'],['sujud','Sujud']].map(x=>[fig(x[0]),x[1]])]};
+function games(){view('b9','Games','Home',home,`<h2>Put it in order</h2><ul class="rows">${Object.keys(GM).map(k=>`<li><button data-g="${k}"><span><b>${GM[k][0]}</b><small>${GM[k][1]}</small></span>${tick('g-'+k)}</button></li>`).join('')}</ul><h2>Listen and choose</h2><ul class="rows"><li><button data-g="dq"><span><b>Which dua is it?</b><small>Hear a dua and choose when we say it</small></span></button></li></ul>`);
+  for(const b of $('mp').querySelectorAll('[data-g]'))b.onclick=()=>b.dataset.g==='dq'?duaQuiz():order(b.dataset.g)}
+function order(k){const it=GM[k][2](),n=it.length;let at=0,miss=0,mx=mix(it.map((_,i)=>i));if(mx.every((x,i)=>x===i))mx.reverse();
+  view('b9',GM[k][0],'Games',games,`<p>Tap the pictures in the right order.</p><div class="slots" style="--n:${n<5?n:4}">${it.map((_,i)=>`<div class="${i?'':'next'}">${i+1}</div>`).join('')}</div><p id="hint" role="status">What comes first?</p><div class="cards" style="--n:${n<4?3:4};margin-top:4px">${mx.map(i=>`<button data-o="${i}">${it[i][0]}<span>${it[i][1]}</span></button>`).join('')}</div>`);
+  const sl=$('mp').querySelector('.slots').children;
+  $('mp').querySelector('.cards').onclick=e=>{const b=e.target.closest('[data-o]');if(!b)return;const j=+b.dataset.o;
+    if(it[j][1]===it[at][1]){b.classList.add('gone');b.disabled=true;sl[at].className='full';sl[at].innerHTML=it[at][0]+`<b>${at+1}</b>`;at++;
+      if(at<n){sl[at].className='next';$('hint').textContent=`Yes! What comes after ${it[at-1][1].toLowerCase()}?`}
+      else setTimeout(()=>{if(!b.isConnected)return;mark('g-'+k,1);const ks=Object.keys(GM),nx=ks[ks.indexOf(k)+1];view('b9',GM[k][0],'Games',games,`<div class="end">${cheer()}<h2>${miss?praise():'All in order first time!'}</h2><p>${miss?`You put all ${n} in order.`:praise()}</p>${nx?`<button class="btn" id="n3">Next: ${GM[nx][0]}</button>`:''}<button class="btn line" id="n5">Play again</button></div>`);if(nx)$('n3').onclick=()=>order(nx);$('n5').onclick=()=>order(k)},650)}
+    else{miss++;b.classList.remove('no');void b.offsetWidth;b.classList.add('no');setTimeout(()=>b.classList.remove('no'),500);$('hint').textContent=at?`Not yet. What comes after ${it[at-1][1].toLowerCase()}?`:'Not yet. What do we do first?'}}}
+$('gm').onclick=games;
+/* ---------- star chart, coins and garden (child style). P.c = {day:{activity:coins}}, P.g = {item:time bought} ---------- */
+const coin='<svg class="coin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e09a00"/><circle cx="12" cy="12" r="9" fill="#ffd23f"/><path d="M12 6l1.800 3.800 4.200.5-3.100 2.900.8 4.100L12 15.300 8.300 17.300l.8-4.100L6 10.300l4.200-.5z" fill="#c47f00"/></svg>';
+const day=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const ago=n=>{const d=new Date();d.setHours(12);d.setDate(d.getDate()-n);return d};
+/* first time: coins for stars already earned. Days older than 90 days are kept as one total. */
+function log(){if(!P.c){P.c={};const n=total();if(n)P.c.start={_:n*5}}const old=day(ago(90));for(const k in P.c)if(k!=='start'&&k<old&&P.c[k]._==null)P.c[k]={_:Object.values(P.c[k]).reduce((a,b)=>a+b,0)};return P.c}
+const got=()=>Object.values(log()).reduce((a,d)=>a+Object.values(d).reduce((x,y)=>x+y,0),0);
+const coins=()=>got()-ITEMS.reduce((a,i)=>a+((P.g||{})[i[0]]?i[2]:0),0);
+let pill=0,pillT;
+function earn(k,n){if(cur)tdone(k);if(adult||!cur)return;const c=log(),d=c[day()]||(c[day()]={}),add=n-(d[k]||0);if(add<=0)return;d[k]=n;save();pill+=add;
+  let e=$('pill');if(!e){e=document.createElement('div');e.id='pill';e.setAttribute('role','status');document.body.appendChild(e)}e.innerHTML=coin+'+'+pill;e.className='';void e.offsetWidth;e.className='go';clearTimeout(pillT);pillT=setTimeout(()=>{pill=0;e.className='';e.innerHTML=''},2600)}
+const COIN={'d-':['d',5],'s-':['s',10],'w-':['s',5],'g-':['g',5],'lv':['z',50]};
+const cats=[['r','Read cards'],['q','Take a quiz'],['g','Play a game'],['s','Learn Salah'],['d','Learn a dua']];
+/* id, name, price, then in % of the garden: middle, bottom, width; width / height of the picture; 1 = belongs in the sky */
+const ITEMS=[['flowers','Flowers',20,9,97,12,.88],['bird','Bird',30,47,19,12,1.325,1],['lantern','Lantern',30,24,94,9.500,.518],['palm','Date palm',40,11,77,25,.839],['kite','Kite',40,20,43,13,.716,1],['cat','Cat',50,52,97,13,.868],['tree','Orange tree',50,90,84,20,.911],['rainbow','Rainbow',60,47,50,36,1.841,1],['fountain','Fountain',80,69,92,19,.811],['balloon','Hot-air balloon',100,70,35,12,.695,1],
+/* found in Ramadan, never bought */
+['moon','Crescent moon',0,60,15,8,.952,1,1],['lights','String of lights',0,83,13,33,3.85,1,1],['dates','Bowl of dates',0,62,99,11,1.522,0,1],['box','Charity box',0,81,99,9,.859,0,1],['rlantern','Ramadan lantern',0,59,80,7,.555,0,1],['arch','Eid arch',0,47,72,27,.961,0,1]];
+const own=i=>(P.g||{})[i[0]],spot=i=>(P.gp||{})[i[0]]||{},setSpot=(i,o)=>{(P.gp||(P.gp={}))[i[0]]={...o,t:Date.now()};save()},gpic=i=>`<img src="pic/item-${i[0]}.webp" alt="" draggable="false">`;
+const out=()=>ITEMS.filter(i=>own(i)&&!spot(i).off);let gmv=false;
+const garden=()=>`<div class="garden ${gmv?'mv':''}" ${gmv?'role="group" aria-label="Your garden. Move each thing with a finger or the arrow keys."':`role="img" aria-label="Your garden, with ${out().map(i=>i[1].toLowerCase()).join(', ')||'nothing in it yet'}"`}><img class="gbg" src="pic/garden.webp" width="1200" height="800" alt="">${out().map(i=>{const p=spot(i),x=p.x??i[3],y=p.y??i[4],k=`class="gi" data-i="${i[0]}" style="left:${x}%;top:${y}%;width:${i[5]}%;aspect-ratio:${i[6]};z-index:${Math.round(y)+(i[7]?0:100)}"`;return gmv?`<button ${k} aria-label="${i[1]}">${gpic(i)}</button>`:`<span ${k}>${gpic(i)}</span>`}).join('')}${pal()}</div>${out().length?`<div class="gbt"><button class="btn ${gmv?'':'line'}" id="gm1">${gmv?'Finished moving':'Move things'}</button>${gmv?'<button class="btn line" id="gm2">Put back to the start</button>':''}</div>`:''}`;
+/* move things about: sky things stay in the sky, the rest stay on the grass */
+function bindGarden(){const m=$('mp'),g=m.querySelector('.garden');if(!$('gm1'))return;const redo=()=>{const y=scrollY;rewards(gmv?'Drag anything in your garden to a new place.':'');scrollTo(0,y)};
+  $('gm1').onclick=()=>{gmv=!gmv;redo();$('gm1').focus({preventScroll:true})};if(!gmv)return;$('gm2').onclick=()=>{for(const i of ITEMS)if(own(i)&&!spot(i).off)setSpot(i,{});redo()};
+  const cl=(v,a,b)=>Math.round(Math.min(b,Math.max(a,v))*10)/10,put=(b,i,x,y)=>{b._x=x=cl(x,4,96);b._y=y=i[7]?cl(y,12,52):cl(y,62,99);b.style.left=x+'%';b.style.top=y+'%';b.style.zIndex=Math.round(y)+(i[7]?0:100)};
+  for(const b of g.querySelectorAll('.gi')){const i=ITEMS.find(x=>x[0]===b.dataset.i);b._x=parseFloat(b.style.left);b._y=parseFloat(b.style.top);let s=null;
+    b.onpointerdown=e=>{s=[e.clientX,e.clientY,b._x,b._y];try{b.setPointerCapture(e.pointerId)}catch(_){}b.classList.add('up')};
+    b.onpointermove=e=>{if(!s)return;const r=g.getBoundingClientRect();put(b,i,s[2]+(e.clientX-s[0])/r.width*100,s[3]+(e.clientY-s[1])/r.height*100)};
+    b.onpointerup=b.onpointercancel=()=>{if(!s)return;const mv=s[2]!==b._x||s[3]!==b._y;s=null;b.classList.remove('up');if(mv)setSpot(i,{x:b._x,y:b._y})};
+    b.onkeydown=e=>{const d={ArrowLeft:[-2,0],ArrowRight:[2,0],ArrowUp:[0,-2],ArrowDown:[0,2]}[e.key];if(d){e.preventDefault();put(b,i,b._x+d[0],b._y+d[1]);setSpot(i,{x:b._x,y:b._y})}}}}
+let wk=0;
+function rewards(msg=''){const w=(new Date().getDay()+6)%7+wk*7,ds=Array.from({length:7},(_,i)=>ago(w-i)),c=log(),bal=coins(),td=day(),has=(d,k)=>Object.keys(c[day(d)]||{}).some(x=>x[0]===k),n=ds.reduce((a,d)=>a+cats.filter(x=>has(d,x[0])).length,0);
+  view('b10','My rewards','Home',home,`<div class="bal">${coin}<b>${bal}</b><span>coins</span></div><p id="rm" role="status">${msg||'Earn coins when you learn, then use them in your garden.'}</p>
+  <h2>My star chart</h2><div class="wkn"><button id="wkp" aria-label="Week before" ${wk>10?'disabled':''}><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span>${wk?wk===1?'Last week':wk+' weeks ago':'This week'}: <b>${n} star${n===1?'':'s'}</b></span><button id="wkx" aria-label="Week after" ${wk?'':'disabled'}><svg class="ic" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <table class="chart"><thead><tr><td></td>${['M','T','W','T','F','S','S'].map((x,i)=>`<th scope="col" class="${day(ds[i])===td?'td':''}"><abbr title="${['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'][i]}">${x}</abbr></th>`).join('')}</tr></thead>${cats.map(k=>`<tr><th scope="row">${k[1]}</th>${ds.map(d=>`<td class="${day(d)===td?'td':''}">${day(d)>td?'':star(has(d,k[0]))}${has(d,k[0])?'<span class="vh">star</span>':''}</td>`).join('')}</tr>`).join('')}</table>
+  <h2>My garden</h2>${garden()}<h2>Garden shop</h2>${ITEMS.some(own)?`<p>Tap something you own to put it away or bring it back.</p>`:''}<div class="shop">${ITEMS.filter(i=>!i[8]||own(i)).map(i=>{const o=own(i),f=spot(i).off;return `<button data-b="${i[0]}" class="${o?'own':bal<i[2]?'few':''} ${f?'off':''}">${gpic(i)}<b>${i[1]}</b><span>${o?f?'Put it back':ic.ok+'In garden':coin+i[2]}</span></button>`}).join('')}</div>
+  <h2>How to earn coins</h2><ul class="how"><li>A new star in a lesson: 10</li><li>Learn part of Salah: 5 or 10</li><li>Read cards, take a quiz, play a game or learn a dua: 5</li><li>Finish a whole stop: 50</li></ul><p class="note">Each activity gives coins once a day. Coins are only for this app and can’t be bought.</p>`);
+  $("wkp").onclick=()=>{wk++;const y=scrollY;rewards();scrollTo(0,y)};$("wkx").onclick=()=>{wk--;const y=scrollY;rewards();scrollTo(0,y)};
+  $('mp').querySelector('.shop').onclick=e=>{const b=e.target.closest('[data-b]');if(!b)return;const i=ITEMS.find(x=>x[0]===b.dataset.b),bl=coins();
+    if(own(i)){const y=scrollY,f=spot(i).off,p={...spot(i)};delete p.off;setSpot(i,f?p:{...p,off:1});rewards();scrollTo(0,y);const n=$('mp').querySelector(`[data-b=${i[0]}]`);if(n)n.focus({preventScroll:true});return}
+    if(bl<i[2]){sheet(`<h2 id="sht">${i[2]-bl} more coins to go</h2><p>The ${i[1].toLowerCase()} costs ${i[2]} coins and you have ${bl}. Do a lesson or a game to earn more.</p><button class="btn" id="gx">OK</button>`);$('gx').onclick=shut;return}
+    (P.g||(P.g={}))[i[0]]=Date.now();save();rewards(`You bought the ${i[1].toLowerCase()}!`);$('mp').querySelector('.garden').scrollIntoView({block:'center'})};bindGarden()}
+$('rw').onclick=()=>{wk=0;gmv=false;rewards()};$('tot').onclick=()=>{wk=0;gmv=false;rewards()};
+/* ---------- today's learning: one reading lesson, one part of Salah, one dua. P.t = {d:day, s:key, u:key, done:{r,s,u}} ---------- */
+function tdone(k){const t=P.t;if(!t||t.d!==day())return;const w=/^[rq]:/.test(k)?'r':k==='s:'+t.s?'s':k==='d:'+t.u?'u':'';if(w&&!t.done[w]){t.done[w]=1;save()}}
+function tdPlan(){const n=Math.round(ago(0)/864e5),sk=['s-wudu','s-acts',...setKeys().map(k=>'w-'+k)],uk=[...duaAsk,...duaAll.filter(d=>!duaAsk.includes(d))].map(d=>'d-'+d[0]);
+  /* something new most days; every third day the thing known longest ago, once it is 3 days old */
+  const choose=(l,turn)=>{const nw=l.find(k=>!knows(k)),old=l.filter(knows).sort((a,b)=>P.x[a].t-P.x[b].t)[0];return !nw||old&&n%3===turn&&Date.now()-P.x[old].t>2592e5?old:nw};
+  let t=P.t;if(!t||t.d!==day()){t=P.t={d:day(),done:{}}}if(!sk.includes(t.s))t.s=choose(sk,0);if(!uk.includes(t.u))t.u=choose(uk,1);return t}
+const tdName=k=>k==='s-wudu'?'Wudu':k==='s-acts'?'The actions':k[0]==='w'?SAY[k.slice(2)].n:duaAll.find(d=>d[0]===k.slice(2))[1];
+function tdOpen(w){const k=P.t[w];if(w==='s'&&!kid().sw&&k!=='s-wudu'){ways();return}
+  const was=knows(k);k==='s-wudu'?wuduV():k==='s-acts'?acts():k[0]==='w'?word(k.slice(2)):dua(duaAll.find(d=>d[0]===k.slice(2)));
+  $('mb').lastElementChild.textContent='Home';mback=home;for(const i of ['nw','nd'])if($(i))$(i).remove();
+  const kn=$('kn');kn.className='btn line full';kn.onclick=()=>{mark(k,!was);home()};
+  kn.insertAdjacentHTML('beforebegin',`<button class="btn full" id="dt">${was?'I still know this':'Done for today'}</button>`);
+  $('dt').onclick=()=>{if(was)mark(k,1);else{const c=COIN[k.slice(0,2)];earn(c[0]+':'+k,c[1])}home()}}
+function today(){const t=tdPlan(),d=t.done,n=['r','s','u'].filter(k=>d[k]).length,ck=k=>`<span class="tck ${d[k]?'f':''}">${d[k]?ic.ok+'<span class="vh">Done today</span>':''}</span>`;
+  $('tdc').textContent=n===3?'All done. '+(adult?'Well done.':'Mā shā’ Allāh!'):n+' of 3 done';
+  $('go').insertAdjacentHTML('afterbegin',ck('r'));
+  $('tdl').innerHTML=[['s','b7','Salah'],['u','b8','Dua']].map(([k,c,l])=>`<button class="${c}" data-t2="${k}">${ck(k)}<span><b>${tdName(t[k])}</b><small>${l}${knows(t[k])&&!d[k]?': do you still know it?':''}</small></span><svg class="ic" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>`).join('')}
+$('tdl').onclick=e=>{const b=e.target.closest('[data-t2]');if(b)tdOpen(b.dataset.t2)};
+/* ---------- prayer chart: a record only, no coins. P.y = {'2026-12-30f': time ticked, or minus the time unticked}
+   P.fp = {l:[[prayer, day it was added]], all:0|1, t:time changed}: children build up one prayer a month ---------- */
+const FIVE=[['f','Fajr','fajr'],['d','Dhuhr','dhuhr'],['a','Asr','asr'],['m','Maghrib','maghrib'],['i','Isha','isha']],prayed=(d,k)=>((P.y||{})[d+k]||0)>0,fn=k=>FIVE.find(x=>x[0]===k)[1];
+const MONTH=30,toD=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d,12)},gap=s=>Math.round((ago(0)-toD(s))/864e5),andL=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+const plan=()=>P.fp||(adult?{l:[],all:1}:null),setPlan=(l,all)=>{P.fp={l,all:all?1:0,t:Date.now()};save()};
+const ORD=['first','second','third','fourth','fifth'];
+let pw=0,pAll=false;
+const pickP=(taken)=>`<div class="today pk">${FIVE.map(x=>`<button data-f="${x[0]}" ${taken.includes(x[0])?'disabled':''}><span class="ck">${taken.includes(x[0])?ic.ok:'+'}</span>${x[1]}</button>`).join('')}</div>`;
+function startP(){view('b7','My prayer chart','Salah',salah,`${adult?'':`<div class="cheer" style="height:170px" aria-hidden="true">${pal()}</div>`}<h2>Which prayer will you start with?</h2><p>Learn to pray one prayer every day first. After a month you add a second one, and so on until you pray all five.</p>${pickP([])}<p style="margin-top:14px">${adult?'All five prayers are a duty for adults. If you are new to praying, ask a teacher or imam how to build up.':'Choose together with a grown-up. A time when someone at home can pray with you is a good one.'}</p><button class="btn line" id="p5" style="margin-top:16px">I already pray all five</button>`);
+  $('p5').onclick=()=>{setPlan([],1);prayChart()};for(const b of $('mp').querySelectorAll('[data-f]'))b.onclick=()=>{setPlan([[b.dataset.f,day()]],0);prayChart()}}
+function addP(){const p=plan(),t=p.l.map(x=>x[0]);view('b7','Add a prayer','My prayer chart',prayChart,`${cheer()}<h2>Which prayer is ${ORD[t.length]}?</h2><p>You are praying ${andL(FIVE.filter(x=>t.includes(x[0])).map(x=>x[1]))}. Choose one more to pray every day as well.</p>${pickP(t)}<button class="btn line" id="pn" style="margin-top:18px">Not yet</button>`);
+  $('pn').onclick=prayChart;for(const b of $('mp').querySelectorAll('[data-f]'))b.onclick=()=>{const l=[...p.l,[b.dataset.f,day()]];setPlan(l,l.length===5);prayChart()}}
+function prayChart(){const p=plan();if(!p){startP();return}
+  const td=day(),w=(new Date().getDay()+6)%7+pw*7,ds=Array.from({length:7},(_,i)=>ago(w-i)),nm=d=>d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}),all5=!!p.all,mine=all5?FIVE:FIVE.filter(x=>p.l.some(y=>y[0]===x[0])),rows=pAll?FIVE:mine,n=mine.filter(x=>prayed(td,x[0])).length;
+  const last=all5?null:p.l[p.l.length-1],dn=last?Math.max(0,gap(last[1])):0,due1=last&&dn>=MONTH,nd=last?toD(last[1]):null;if(nd)nd.setDate(nd.getDate()+MONTH);
+  const names=andL(mine.map(x=>x[1]));
+  view('b7','My prayer chart','Salah',salah,`${all5?'':due1?`<div class="focus due"><b>Your month with ${esc(fn(last[0]))} is done. Al-ḥamdu lillāh.</b><span>Ready to add your ${ORD[p.l.length]} prayer? If ${esc(fn(last[0]))} is still hard, keep going with it for longer.</span><button class="btn" id="pa">Choose my ${ORD[p.l.length]} prayer</button></div>`:`<div class="focus"><b>${p.l.length<2?'My prayer':'My prayers'}: ${names}</b><span>Day ${dn+1} of ${MONTH}. You can add your ${ORD[p.l.length]} prayer on ${nd.toLocaleDateString('en-GB',{day:'numeric',month:'long'})}.</span><i><i style="width:${(dn+1)/MONTH*100}%"></i></i></div>`}
+  <h2>Today</h2><p>Tap ${mine.length>1?'each prayer':fn(mine[0][0])} after you have prayed it.</p><div class="today" style="grid-template-columns:repeat(${mine.length},minmax(0,1fr))">${mine.map(x=>`<button data-p="${td+x[0]}" aria-pressed="${prayed(td,x[0])}"><span class="ck">${prayed(td,x[0])?ic.ok:''}</span>${x[1]}</button>`).join('')}</div><p id="pm" role="status">${n===mine.length?(all5?'All five today.':`You prayed ${names} today.`)+' Al-ḥamdu lillāh.':''}</p>
+  ${all5?'':`<ul class="rows"><li><button id="ph"><span><b>How to pray ${esc(fn(last[0]))}</b><small>Go through it step by step</small></span></button></li></ul>`}
+  <h2>${pw?pw===1?'Last week':pw+' weeks ago':'This week'}</h2><div class="wkn"><button id="pyp" aria-label="Week before" ${pw>10?'disabled':''}><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span>${ds[0].getDate()} ${ds[0].toLocaleDateString('en-GB',{month:'short'})} to ${ds[6].getDate()} ${ds[6].toLocaleDateString('en-GB',{month:'short'})}</span><button id="pyx" aria-label="Week after" ${pw?'':'disabled'}><svg class="ic" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <table class="chart pray"><thead><tr><td></td>${['M','T','W','T','F','S','S'].map((x,i)=>`<th scope="col" class="${day(ds[i])===td?'td':''}"><abbr title="${nm(ds[i])}">${x}</abbr></th>`).join('')}</tr></thead>${rows.map(x=>`<tr><th scope="row">${x[1]}</th>${ds.map(d=>{const y=day(d);return `<td class="${y===td?'td':''}">${y>td?'':`<button data-p="${y+x[0]}" aria-pressed="${prayed(y,x[0])}" aria-label="${x[1]}, ${nm(d)}"><span class="ck">${prayed(y,x[0])?ic.ok:''}</span></button>`}</td>`}).join('')}</tr>`).join('')}</table>
+  ${all5?'':`<button class="lk" id="pt">${pAll?'Show only my prayers':'Prayed another one too? Show all five'}</button>`}
+  <p class="note">${adult?'This is only a record for you. There are no points or scores. All five prayers are a duty for adults, so ask a teacher or imam about building up or making up a missed prayer.':'This chart has no coins, because we pray for Allah. If you miss one, just try again next time.'}</p><button class="lk" id="pc">${adult?'Change my plan':'Change the plan (grown-ups)'}</button>`);
+  const redo=f=>{const y=scrollY;prayChart();scrollTo(0,y);if(f){const b=$('mp').querySelector(f);if(b)b.focus({preventScroll:true})}};
+  for(const b of $('mp').querySelectorAll('[data-p]'))b.onclick=()=>{const k=b.dataset.p,on=prayed(k.slice(0,-1),k.slice(-1));(P.y||(P.y={}))[k]=on?-Date.now():Date.now();save();redo((b.closest('.today')?'.today ':'.pray ')+`[data-p="${k}"]`)};
+  $('pyp').onclick=()=>{pw++;redo('#pyp')};$('pyx').onclick=()=>{pw--;redo(pw?'#pyx':'#pyp')};
+  if(!all5){$('pt').onclick=()=>{pAll=!pAll;redo('#pt')};$('ph').onclick=()=>prayer(FIVE.find(x=>x[0]===last[0])[2])}if(due1)$('pa').onclick=addP;
+  $('pc').onclick=()=>adult?planP():grown(planP)}
+/* the grown-up can add early, take the newest one off, start again or show all five. Ticks are always kept. */
+function planP(){const p=plan();sheet(`<h2 id="sht">Change the plan</h2><p>${p.all?'All five prayers are showing.':'Now: '+andL(FIVE.filter(x=>p.l.some(y=>y[0]===x[0])).map(x=>x[1]))+'.'} Ticks already made are kept.</p>${p.all?'':'<button class="btn" id="c1">Add the next prayer now</button>'}${!p.all&&p.l.length>1?`<button class="btn line" id="c2">Take off ${fn(p.l[p.l.length-1][0])} for now</button>`:''}<button class="btn line" id="c3">Start again with one prayer</button>${p.all?'':'<button class="btn line" id="c4">Show all five</button>'}<button class="btn line" id="gx">Close</button>`);
+  const on=(i,f)=>{if($(i))$(i).onclick=()=>{shut();f()}};on('c1',addP);on('c2',()=>{setPlan(p.l.slice(0,-1).map((x,i,a)=>i===a.length-1?[x[0],day()]:x),0);prayChart()});on('c3',startP);on('c4',()=>{setPlan(p.l,1);prayChart()});$('gx').onclick=shut}
+/* ---------- Ramadan: shown from 45 days before until 9 days after Eid begins.
+   P.r = {'2027':{s:start day, n:29|30, t:time the dates were changed, d:{day number:time ticked, or minus the time unticked}}} ---------- */
+const RSTART={2027:'2027-02-08',2028:'2028-01-28',2029:'2029-01-16',2030:'2030-01-06'};
+const RGIFT=[[4,'moon'],[8,'dates'],[12,'lights'],[16,'box'],[20,'rlantern']];
+const RDUA={moon:['When you see the new moon',[['اللَّهُ أَكْبَرُ','Allāhu akbar','Allah is the Greatest.',['moon',0]],['اللَّهُمَّ أَهِلَّهُ عَلَيْنَا بِالْأَمْنِ وَالْإِيمَانِ','Allāhumma ahillahū ‘alaynā bil-amni wal-īmān','O Allah, bring this moon to us with safety and faith,',['moon',1]],['وَالسَّلَامَةِ وَالْإِسْلَامِ، وَالتَّوْفِيقِ لِمَا تُحِبُّ رَبَّنَا وَتَرْضَى','was-salāmati wal-islām, wat-tawfīqi limā tuḥibbu rabbanā wa tarḍā','with peace and Islam, and help us do what You love and are pleased with, our Lord.',['moon',2]],['رَبُّنَا وَرَبُّكَ اللَّهُ','Rabbunā wa rabbukallāh','Our Lord and your Lord is Allah.',['moon',3]]],'Say this when you see the new moon of any month. Reported by Darimi, and in a shorter form in Tirmidhi 3451.'],
+iftar:['When you break your fast',[['اللَّهُمَّ إِنِّي لَكَ صُمْتُ، وَبِكَ آمَنْتُ، وَعَلَيْكَ تَوَكَّلْتُ، وَعَلَى رِزْقِكَ أَفْطَرْتُ','Allāhumma innī laka ṣumtu, wa bika āmantu, wa ‘alayka tawakkaltu, wa ‘alā rizqika afṭartu','O Allah, I fasted for You, I believe in You, I put my trust in You, and I break my fast with what You have given me.',null],['ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ، وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ','Dhahabaẓ-ẓama’u wabtallatil-‘urūqu wa thabatal-ajru in shā’ Allāh','The thirst has gone, the veins are wet again, and the reward is certain, if Allah wills.',['iftar',0]]],'The first is the wording many families say. The hadith in Abu Dawud 2358 is shorter: “Allāhumma laka ṣumtu wa ‘alā rizqika afṭartu”. The second is in Abu Dawud 2357. You can say one or both.',['As you break your fast','After you eat a date or drink some water']],
+qadr:['On the last ten nights',[['اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي','Allāhumma innaka ‘afuwwun tuḥibbul-‘afwa fa‘fu ‘annī','O Allah, You are Forgiving and You love to forgive, so forgive me.',null]],'The Prophet ﷺ taught this to ‘A’ishah, may Allah be pleased with her, for Laylatul Qadr. Tirmidhi 3513.']};
+/* [title, paragraphs, sources] */
+const RLEARN={what:['What is Ramadan?',['Ramadan is the ninth month of the Islamic calendar. It is the month when the Qur’an was first sent down.','In Ramadan, Muslims fast from dawn until sunset. They do not eat or drink in the day. They pray more, read more Qur’an and give more to others.','The month starts when the new moon is seen, so the date is different every year.'],'Qur’an 2:183–185'],
+who:['Who fasts?',['Grown-ups and older children who have reached the age of puberty fast.','Younger children do not have to. If you want to try, ask a grown-up first. You could try for part of a day.','People who are ill or travelling can fast on other days instead. Some others do not fast either, such as people who are very old or have a long illness.','Never fast in secret. If you feel unwell, tell a grown-up, and eat and drink.'],'Qur’an 2:184–185'],
+eat:['Suhoor and iftar',['Suhoor is the meal before dawn. The Prophet ﷺ said there is blessing in it.','Iftar is the meal at sunset, when the fast ends. The Prophet ﷺ used to break his fast with dates, or with water if he had none.','It is good to share iftar. The person who feeds someone fasting gets a reward like theirs.'],'Bukhari 1923; Abu Dawud 2356; Tirmidhi 807'],
+kind:['More than not eating',['Fasting is also about how we speak and act. We try not to lie, argue or be unkind.','If someone is rude to you, you can say, “I am fasting.”','Everyone can do this part, even if they are too young to fast.'],'Bukhari 1903 and 1904'],
+taraweeh:['Taraweeh',['Taraweeh is an extra prayer at night in Ramadan, after Isha. It is sunnah.','Many people pray it together at the mosque, and some pray at home. In many mosques the whole Qur’an is read during the month.','Children can join in for a little, and rest when they are tired.'],'Bukhari 2009 and 2012'],
+qadr:['The Night of Power',['Laylatul Qadr is the night when the Qur’an was first sent down. It is better than a thousand months.','We are not told exactly which night it is. The Prophet ﷺ told us to look for it in the odd nights of the last ten nights.','On these nights we pray, read Qur’an and make dua.'],'Qur’an 97:1–5; Bukhari 2017'],
+fitr:['Zakat al-Fitr',['Zakat al-Fitr is food, or its value, that is given for everyone in the family before the Eid prayer.','It helps families who have less, so that everybody can enjoy Eid.','A grown-up gives it for the children. Ask if you can help.'],'Bukhari 1503; Abu Dawud 1609'],
+eid:['Eid al-Fitr',['Eid al-Fitr is the day after Ramadan ends. We thank Allah for helping us, and no one fasts on this day.','In the morning we wash, wear our best clothes and eat some dates before we go out.','We say “Allahu akbar”, pray the Eid prayer together, visit people and share food and gifts.'],'Bukhari 953 and 986; Qur’an 2:185']};
+/* 30 small things to do: [kind, title, what to do, what to open] */
+const RD=[['Learn','What is Ramadan?','Read the card together, then tell someone one thing you learned.','l:what'],
+['Kindness','Set the table','Help get the table ready for iftar or dinner.'],
+['Dua','The iftar duas','Learn a dua for breaking the fast and say it with your family.','r:iftar'],
+['Qur’an','Surah Al-Fatihah','Listen to it once, then read it.','w:fatihah'],
+['Kindness','Kind words','Say one kind thing to each person in your home.'],
+['Learn','Who fasts?','Read the card and talk about it with a grown-up.','l:who'],
+['Charity','Give something','Put some money in a charity box, or give something you can share.'],
+['Dua','For your parents','Learn this dua and make it for your mum and dad, or whoever looks after you.','d:parents'],
+['Salah','Wudu','Practise all eight steps of wudu.','s:wudu'],
+['Kindness','A secret helper','Do a job at home without being asked, and don’t tell anyone.'],
+['Qur’an','Surah Al-Ikhlas','Listen to it, then say it 3 times.','w:ikhlas'],
+['Learn','Suhoor and iftar','Read the card. What does your family eat at iftar?','l:eat'],
+['Kindness','Call someone','Call or visit someone in your family and ask how they are.'],
+['Dua','Say sorry to Allah','Learn this dua and think of one thing you want to do better.','d:sorry'],
+['Thank you','Halfway','Think of three things you are thankful for and say al-ḥamdu lillāh for each one.'],
+['Salah','The actions','Go through the positions of the prayer slowly.','s:acts'],
+['Kindness','Water at iftar','Bring someone a drink or a date when it is time for iftar.'],
+['Qur’an','Surah Al-Falaq','Listen to it, then read it.','w:falaq'],
+['Charity','Pass it on','Choose a toy, a book or some clothes you can give to someone else. Ask a grown-up first.'],
+['Learn','The Night of Power','The last ten nights are close. Read the card together.','l:qadr'],
+['Dua','For the last ten nights','Learn this short dua and say it often.','r:qadr'],
+['Qur’an','Surah An-Nas','Listen to it, then read it.','w:nas'],
+['Kindness','Forgive someone','If someone upset you, forgive them. If you upset someone, say sorry.'],
+['Dua','Send durood','Say durood on the Prophet ﷺ 10 times.','d:dur2'],
+['Dua','Your own dua','Make a dua in your own words for someone who needs help.'],
+['Kindness','Make a card','Make an Eid card for a neighbour, a friend or your teacher.'],
+['Learn','Zakat al-Fitr','Read the card and ask when your family will give it.','l:fitr'],
+['Salah','Pray together','Pray one prayer with your family, or watch and join in.','s:salah'],
+['Learn','Eid al-Fitr','Read the card. What are you looking forward to?','l:eid'],
+['Get ready','Ready for Eid','Lay out your best clothes and help tidy your home.']];
+const addD=(s,n)=>{const d=toD(s);d.setDate(d.getDate()+n);return d},rNice=d=>d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+/* the Ramadan that is near, or null. at: 0 or less = days still to go, 1 to n = day of Ramadan, more than n = Eid */
+function ram(){for(const y in RSTART){const o=(P.r||{})[y]||{},s=o.s||RSTART[y],n=o.n||30,at=gap(s)+1;if(at<=n+9)return at>-45?{y,s,n,at,d:o.d||{}}:null}return null}
+const rSet=(y,o)=>{const R=P.r||(P.r={});R[y]={d:{},...(R[y]||{}),...o};save()},rDid=(r,i)=>(r.d[i]||0)>0,rN=r=>Object.values(r.d).filter(x=>x>0).length;
+const rGive=id=>{if(adult||(P.g||{})[id])return false;(P.g||(P.g={}))[id]=Date.now();save();return true},rLow=i=>i[1].toLowerCase().replace('ramadan','Ramadan').replace('eid','Eid'),rItem=id=>ITEMS.find(i=>i[0]===id);
+const rTile=()=>{const r=ram();$('rmt').hidden=!r;if(r)$('rms').textContent=r.at<1?(1-r.at)+(r.at===0?' day':' days')+' to go. Get ready together':r.at>r.n?'Eid Mubarak!':`Day ${r.at}: ${RD[r.at-1][1]}`};
+function ramadan(){const r=ram();if(!r){home();return}const eid=r.at>r.n,got=rN(r),nxt=RGIFT.find(g=>g[0]>got),t=RD[r.at-1];if(eid)rGive('arch');
+  const row=(k,t,s,c)=>`<li><button data-r="${k}"><span><b>${t}</b>${s?`<small>${s}</small>`:''}</span>${c||''}</button></li>`;
+  view('b11','Ramadan','Home',home,`<div class="focus">${r.at<1?`<b>${1-r.at} day${r.at===0?'':'s'} to go, in shā’ Allāh</b><span>Expected to start on ${rNice(toD(r.s))}. It depends on the moon.</span>`:eid?`<b>Eid Mubarak!</b><span>May Allah accept from us and from you.</span><button class="btn" data-r="eid">See your Eid page</button>`:`<b>Day ${r.at}: ${t[1]}</b><span>${t[2]}</span><button class="btn" data-r="${r.at}">${rDid(r,r.at)?'Done today. Open it again':'Open today'}</button>`}</div>
+  ${r.at===30&&r.n===30?'<button class="lk" data-r="early">Is it Eid today? Tap here</button>':''}
+  <h2>One small thing each day</h2><p>${r.at<1?'A new day opens each morning of Ramadan.':'If you miss a day, do it any time. Nothing is lost.'}</p><div class="rcal">${Array.from({length:r.n},(_,i)=>{const n=i+1,op=n<=r.at,dn=rDid(r,n);return `<button data-r="${n}" class="${dn?'f':''} ${n===r.at?'td':''}" ${op?'':'disabled'} aria-label="Day ${n}: ${op?RD[i][1]+(dn?', done':''):'not open yet'}">${dn?ic.ok:n}</button>`}).join('')}</div>
+  ${adult?'':`<h2>Ramadan treasures</h2><p>${nxt?`${got} day${got===1?'':'s'} done. ${nxt[0]-got} more for the ${rLow(rItem(nxt[1]))}.`:'You found them all. They are in your garden to keep.'}</p><div class="rgift">${[...RGIFT,['Eid','arch']].map(([n,id])=>{const o=own(rItem(id));return `<div class="${o?'':'no'}">${gpic(rItem(id))}<b>${rItem(id)[1]}</b><span>${o?ic.ok+'Yours':n==='Eid'?'On Eid day':n+' days'}</span></div>`}).join('')}</div>`}
+  <h2>Learn about Ramadan</h2><ul class="rows">${Object.keys(RLEARN).map(k=>row('l:'+k,RLEARN[k][0])).join('')}</ul>
+  <h2>Duas for Ramadan</h2><ul class="rows">${Object.keys(RDUA).map(k=>row('r:'+k,RDUA[k][0],'',tick('d-r'+k))).join('')}</ul>
+  <h2>${adult?'Settings':'For grown-ups'}</h2><ul class="rows">${row('set','Change the dates','If your mosque starts on a different day')}${row('all','See and try all 30 days','Look ahead. Nothing is saved')}</ul>
+  <p class="note">There are no points for fasting or praying, because we do those for Allah. Younger children do not have to fast.</p>`);
+  for(const b of $('mp').querySelectorAll('[data-r]'))b.onclick=()=>{const k=b.dataset.r;+k?rDay(+k):k==='set'?rDates():k==='all'?rAll():k==='eid'?rEid():k==='early'?(rSet(r.y,{n:29,t:Date.now()}),ramadan()):rOpen(k,ramadan,'Ramadan')}}
+/* pv: a grown-up trying the day out. Nothing is saved */
+function rDay(n,pv){const r=ram(),t=RD[n-1],dn=!pv&&rDid(r,n),bk=()=>rDay(n,pv),up=pv?rAll:ramadan;
+  view('b11','Day '+n,pv?'All 30 days':'Ramadan',up,`${pv?'<p class="rpv">Trying it out. This day will not be ticked.</p>':''}<span class="vol">${t[0]}</span><h2 style="margin-top:10px">${t[1]}</h2><p>${t[2]}</p><div class="acts">${t[3]?`<button class="btn line full" id="ro">Open ${t[3][0]==='l'?'the card':'it'}</button>`:''}<button class="btn full" id="rd">${dn?'Mark as not done':'We did this'}</button>${pv&&n<30?'<button class="btn line full" id="rnx">Next day</button>':''}</div>`);if(pv&&n<30)$('rnx').onclick=()=>rDay(n+1,1);
+  if(t[3])$('ro').onclick=()=>rOpen(t[3],bk,'Day '+n);
+  $('rd').onclick=()=>{if(pv){const g=RGIFT.find(x=>x[0]===n),it=g&&rItem(g[1]);view('b11','Day '+n,'All 30 days',rAll,`<p class="rpv">Trying it out. Nothing was saved.</p><div class="end">${cheer()}${it?`<div class="rbig">${gpic(it)}</div><h2>You found the ${rLow(it)}!</h2><p>Children see this after ${n} days are done.</p>`:'<h2>Done</h2><p>In Ramadan, this day gets a tick on the calendar.</p>'}${n<30?'<button class="btn" id="rnx">Next day</button>':''}<button class="btn line" id="rb">Back to all 30 days</button></div>`);if(n<30)$('rnx').onclick=()=>rDay(n+1,1);$('rb').onclick=rAll;return}const q=ram(),d={...q.d,[n]:dn?-Date.now():Date.now()};rSet(q.y,{d});if(dn){rDay(n);return}const c=rN(ram()),g=RGIFT.filter(x=>x[0]<=c).filter(x=>rGive(x[1])).pop();
+    if(!g){ramadan();return}const it=rItem(g[1]);view('b11','Day '+n,'Ramadan',ramadan,`<div class="end">${cheer()}<div class="rbig">${gpic(it)}</div><h2>You found the ${rLow(it)}!</h2><p>${c} days done. It is in your garden now, and it is yours to keep.</p><button class="btn" id="rg">See my garden</button><button class="btn line" id="rb">Back to Ramadan</button></div>`);$('rg').onclick=()=>{gmv=false;rewards();$('mp').querySelector('.garden').scrollIntoView({block:'center'})};$('rb').onclick=ramadan}}
+/* open a card, a dua or another part of the app, and come back here afterwards */
+function rOpen(k,bk,lab){const [t,v]=k.split(':');if(t==='l'){const c=RLEARN[v];view('b11',c[0],lab,bk,`${c[1].map(p=>`<p class="rp">${p}</p>`).join('')}<p class="note">${c[2]}</p><div class="acts"><button class="btn full" id="rk">Done</button></div>`);$('rk').onclick=bk;return}
+  if(t==='r'){LN=[];const d=RDUA[v],key='d-r'+v;view('b11',d[0],lab,bk,`${d[1].some(src)?plBtn():''}${d[1].map((l,i)=>(d[3]?`<h2>${d[3][i]}</h2>`:'')+line(l)).join('')}<p class="note">${d[2]}</p><div class="acts">${knowBtn(key).replace('btn line','btn line full')}</div>`);bindPl();bindKn(key,bk);return}
+  if(t==='s'&&v!=='wudu'&&!kid().sw){ways();return}
+  if(t==='w')word(v);else if(t==='d')dua(duaAll.find(d=>d[0]===v));else ({wudu:wuduV,acts,salah})[v]();
+  $('mb').lastElementChild.textContent=lab;mback=bk;for(const i of ['nw','nd'])if($(i))$(i).remove();const kn=$('kn');if(kn){const key=t==='w'?'w-'+v:t==='d'?'d-'+v:'s-'+v;kn.classList.add('full');kn.onclick=()=>{mark(key,!knows(key));bk()}}}
+function rAll(){view('b11','All 30 days','Ramadan',ramadan,`<p>Tap a day to try it. Nothing is saved. In a month of 29 days, day 30 is left out.</p><ul class="rows">${RD.map((t,i)=>`<li><button data-r="${i+1}"><span><b>${i+1}. ${t[1]}</b><small>${t[2]}</small></span></button></li>`).join('')}</ul><h2>Eid day</h2><ul class="rows"><li><button data-r="eid"><span><b>Eid page</b><small>What children see on Eid</small></span></button></li></ul>`);
+  for(const b of $('mp').querySelectorAll('[data-r]'))b.onclick=()=>{if(b.dataset.r==='eid'){rEid();$('mb').lastElementChild.textContent='All 30 days';mback=rAll}else rDay(+b.dataset.r,1)}}
+function rDates(){const r=ram(),opt=[-1,0,1].map(i=>day(addD(RSTART[r.y],i)));if(!opt.includes(r.s))opt.push(r.s);
+  view('b11','Change the dates','Ramadan',ramadan,`<h2>First day of fasting</h2><div class="rset">${opt.map(o=>`<button data-s="${o}" aria-pressed="${o===r.s}">${rNice(toD(o))}</button>`).join('')}</div><h2>How long is the month?</h2><div class="rset">${[29,30].map(n=>`<button data-n="${n}" aria-pressed="${n===r.n}">${n} days: Eid on ${rNice(addD(r.s,n))}</button>`).join('')}</div><p class="note">Follow your own mosque. You can change this at any time and nothing you have done is lost.</p>`);
+  for(const b of $('mp').querySelectorAll('.rset button'))b.onclick=()=>{rSet(r.y,{s:b.dataset.s||r.s,n:+b.dataset.n||r.n,t:Date.now()});ram()?rDates():home()}}
+function rEid(){const r=ram(),c=rN(r);view('b11','Eid Mubarak','Ramadan',ramadan,`<div class="reid">${cheer()}<h2>Eid Mubarak, ${esc(kid().n)}!</h2><p>Taqabbalallāhu minnā wa minkum.<br>May Allah accept from us and from you.</p>${c?`<p><b>You did ${c} Ramadan ${c===1?'activity':'activities'}. ${adult?'':'Mā shā’ Allāh!'}</b></p>`:''}</div>${adult?'':'<p style="text-align:center">There is an Eid arch in your garden, for you to keep.</p>'}<h2>On Eid morning</h2><ul class="nt"><li>Wash and wear your best clothes</li><li>Eat some dates before you go out, one, three or another odd number</li><li>Say “Allahu akbar” on the way to the prayer</li><li>Pray the Eid prayer with your family</li><li>Come home a different way if you can</li></ul><p class="note">Bukhari 948, 953 and 986</p>`)}
+$('rmt').onclick=ramadan;
+
+
+home();
+}
+</script><script>if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js')</script>
+</body></html>
